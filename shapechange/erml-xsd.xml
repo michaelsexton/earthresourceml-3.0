@@ -2,8 +2,8 @@
 <!--
   ShapeChange configuration: EarthResourceML 3.0 (erml.qea) to GML application schemas (XSD)
 
-  Writes earthresourceml.xsd, mine.xsd and mineralOccurrence.xsd using the
-  iso19136_2007_INSPIRE_Extensions encoding rule set on the model's packages and classes.
+  Writes earthresourceml.xsd, mine.xsd and mineralOccurrence.xsd. Merged from the earlier
+  erml.xml (rule set, constraint setting) and erml-xsd.xml (input, target class, paths).
 
   Written for ShapeChange 4.0. EA input needs Enterprise Architect installed on Windows
   and 32-bit Java; run from the repository root, for example:
@@ -27,6 +27,8 @@
 
     <parameter name="publicOnly" value="true"/>
     <parameter name="loadDiagrams" value="false"/>
+    <!-- Skip parsing OCL constraints; they are not used for the XSD. -->
+    <parameter name="checkingConstraints" value="disabled"/>
 
     <!-- Standard stereotype aliases. "Application Schema" (on EarthResource) is ShapeChange's
          own well-known name, so it needs no alias. "Leaf" (on Mine and MineralOccurrence) is
@@ -47,16 +49,46 @@
       <!-- Sorts types by name in each XSD; properties keep their sequenceNumber order. -->
       <targetParameter name="sortedOutput" value="true"/>
 
-      <!-- No documentation settings: iso19136_2007_INSPIRE_Extensions includes
-           rule-xsd-all-no-documentation, so the XSDs carry no annotations from the model notes. -->
+      <!--
+        ERML's own definition of iso19136_2007_INSPIRE_Extensions (the name the model's
+        xsdEncodingRule tags use): GML 3.3 encoding plus nilReason for voidable properties,
+        without the INSPIRE tag checks and without rule-xsd-all-no-documentation, so the
+        model notes are kept as XSD annotations.
 
-      <xi:include href="https://shapechange.net/resources/config/StandardRules.xml"/>
+        StandardRules.xml must NOT be included: it also defines this rule set, and ShapeChange
+        keeps the first definition it reads and ignores the other. gml33 is built in.
+      -->
+      <rules>
+        <EncodingRule name="iso19136_2007_INSPIRE_Extensions" extends="gml33">
+          <rule name="rule-xsd-prop-nillable"/>
+          <!-- Encodes UML association classes. Check the "composition" connector
+               (EarthResource to EarthResourceMaterial), which is marked as an association
+               class but has no class attached. -->
+          <rule name="rule-xsd-rel-association-classes"/>
+          <!-- No effect today (ERML has no unions); kept from erml.xml. -->
+          <rule name="rule-xsd-cls-union-asGroup"/>
+        </EncodingRule>
+      </rules>
+
       <xi:include href="https://shapechange.net/resources/config/StandardNamespaces.xml"/>
+      <!-- Covers the ISO types ERML uses: CharacterString, Boolean, Integer, DateTime,
+           TM_Instant, TM_Period and GM_Object. CI_Citation is overridden below. -->
       <xi:include href="https://shapechange.net/resources/config/StandardMapEntries.xml"/>
+
+      <!-- CI_Citation as ISO 19115-3 (cit), to match GeoSciML 4.0 and 4.1, whose borehole and
+           laboratoryAnalysis-Specimen schemas use cit:CI_Citation_PropertyType. The standard
+           entry maps it to ISO 19139 (gmd). This entry is tied to the ERML rule set rather than
+           "*", so ShapeChange finds it first whatever order the entries are read in. -->
+      <xsdMapEntries>
+        <XsdMapEntry type="CI_Citation" xsdEncodingRules="iso19136_2007_INSPIRE_Extensions"
+          xmlType="cit:CI_Citation_Type" xmlTypeType="complex" xmlTypeContent="complex"
+          xmlElement="cit:CI_Citation" xmlPropertyType="cit:CI_Citation_PropertyType"/>
+      </xsdMapEntries>
 
       <!-- Published locations of the external schemas ERML imports. The model gives only
            file names (geoscimlBasic.xsd, swe.xsd), which would make the imports local.
-           Check both URLs before publishing. -->
+           Check both URLs before publishing. GeoSciML and SWE types are resolved from their
+           packages in erml.qea. -->
       <xmlNamespaces>
         <XmlNamespace nsabr="er" ns="http://xmlns.earthresourceml.org/EarthResource/3.0"
           location="http://schemas.earthresourceml.org/3.0/earthresourceml.xsd"/>
@@ -64,11 +96,10 @@
           location="http://schemas.opengis.net/gsml/4.1/geoSciMLBasic.xsd"/>
         <XmlNamespace nsabr="swe" ns="http://www.opengis.net/swe/2.0"
           location="http://schemas.opengis.net/sweCommon/2.0/swe.xsd"/>
+        <!-- Same location GeoSciML 4.1 imports. -->
+        <XmlNamespace nsabr="cit" ns="http://standards.iso.org/iso/19115/-3/cit/1.0"
+          location="https://schemas.isotc211.org/19115/-3/cit/1.0/cit.xsd"/>
       </xmlNamespaces>
-
-      <!-- The ISO types ERML uses (CharacterString, Boolean, Integer, DateTime, TM_Instant,
-           TM_Period, GM_Object, CI_Citation) are covered by StandardMapEntries.xml.
-           GeoSciML and SWE types are resolved from their packages in erml.qea. -->
     </TargetXmlSchema>
   </targets>
 </ShapeChangeConfiguration>
