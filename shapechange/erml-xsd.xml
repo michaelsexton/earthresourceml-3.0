@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ShapeChange configuration: EarthResourceML 3.0 (erml.qea) to GML application schemas (XSD)
+
+  Writes earthresourceml.xsd, mine.xsd and mineralOccurrence.xsd using the
+  iso19136_2007_INSPIRE_Extensions encoding rule set on the model's packages and classes.
+
+  Written for ShapeChange 4.0. EA input needs Enterprise Architect installed on Windows
+  and 32-bit Java; run from the repository root, for example:
+    java -jar ShapeChange-4.0.0.jar -c shapechange/erml-xsd.xml
+  (Use your own ShapeChange jar path. Paths below are relative to the folder you run it from.)
+-->
+<ShapeChangeConfiguration xmlns:xi="http://www.w3.org/2001/XInclude"
+  xmlns="http://www.interactive-instruments.de/ShapeChange/Configuration/1.1"
+  xmlns:sc="http://www.interactive-instruments.de/ShapeChange/Configuration/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.interactive-instruments.de/ShapeChange/Configuration/1.1 https://shapechange.net/resources/schema/ShapeChangeConfiguration.xsd">
+
+  <input>
+    <parameter name="inputModelType" value="EA7"/>
+    <parameter name="inputFile" value="erml.qea"/>
+
+    <!-- Only the EarthResource application schema (and its Mine and MineralOccurrence leaves).
+         The file holds about 50 other schemas (GeoSciML, SWE, HollowWorld, ...): they are read
+         for type information but not written. -->
+    <parameter name="appSchemaName" value="EarthResource"/>
+
+    <parameter name="publicOnly" value="true"/>
+    <parameter name="loadDiagrams" value="false"/>
+
+    <!-- Standard stereotype aliases. "Application Schema" (on EarthResource) is ShapeChange's
+         own well-known name, so it needs no alias. "Leaf" (on Mine and MineralOccurrence) is
+         ignored by design; their xsdDocument tags still make mine.xsd and mineralOccurrence.xsd. -->
+    <xi:include href="https://shapechange.net/resources/config/StandardAliases.xml"/>
+  </input>
+
+  <log>
+    <parameter name="reportLevel" value="INFO"/>
+    <parameter name="logFile" value="shapechange/results/log.xml"/>
+  </log>
+
+  <targets>
+    <!-- ShapeChange 2.x/3.x use class="de.interactive_instruments.ShapeChange.Target.XmlSchema.XmlSchema" -->
+    <TargetXmlSchema class="de.interactive_instruments.shapechange.core.target.xmlschema.XmlSchema" mode="enabled">
+      <targetParameter name="outputDirectory" value="shapechange/results/xsd"/>
+      <targetParameter name="defaultEncodingRule" value="iso19136_2007_INSPIRE_Extensions"/>
+      <!-- Sorts types by name in each XSD; properties keep their sequenceNumber order. -->
+      <targetParameter name="sortedOutput" value="true"/>
+
+      <!-- No documentation settings: iso19136_2007_INSPIRE_Extensions includes
+           rule-xsd-all-no-documentation, so the XSDs carry no annotations from the model notes. -->
+
+      <xi:include href="https://shapechange.net/resources/config/StandardRules.xml"/>
+      <xi:include href="https://shapechange.net/resources/config/StandardNamespaces.xml"/>
+      <xi:include href="https://shapechange.net/resources/config/StandardMapEntries.xml"/>
+
+      <!-- Published locations of the external schemas ERML imports. The model gives only
+           file names (geoscimlBasic.xsd, swe.xsd), which would make the imports local.
+           Check both URLs before publishing. -->
+      <xmlNamespaces>
+        <XmlNamespace nsabr="er" ns="http://xmlns.earthresourceml.org/EarthResource/3.0"
+          location="http://schemas.earthresourceml.org/3.0/earthresourceml.xsd"/>
+        <XmlNamespace nsabr="gsmlb" ns="http://www.opengis.net/gsml/4.1/GeoSciML-Basic"
+          location="http://schemas.opengis.net/gsml/4.1/geoSciMLBasic.xsd"/>
+        <XmlNamespace nsabr="swe" ns="http://www.opengis.net/swe/2.0"
+          location="http://schemas.opengis.net/sweCommon/2.0/swe.xsd"/>
+      </xmlNamespaces>
+
+      <!-- The ISO types ERML uses (CharacterString, Boolean, Integer, DateTime, TM_Instant,
+           TM_Period, GM_Object, CI_Citation) are covered by StandardMapEntries.xml.
+           GeoSciML and SWE types are resolved from their packages in erml.qea. -->
+    </TargetXmlSchema>
+  </targets>
+</ShapeChangeConfiguration>
