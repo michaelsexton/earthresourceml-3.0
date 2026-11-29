@@ -4,55 +4,158 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <title>Context Diagram: Endowment</title>
 <link href="../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../js/displayToc.js" type="text/javascript"></script>
 <script>
-function initPage(src) {	
-	if(parent==this&&(this.location+"").indexOf('EARoot')!=-1)
-		document.location=(this.location+"").substring(0,(this.location+"").indexOf('EARoot'))+"index"+(this.location+"").substring((this.location+"").lastIndexOf('.'))+"?goto="+((this.location+"").substring((this.location+"").indexOf('EARoot')+7,(this.location+"").lastIndexOf('.')).replace(/\//g,':').replace(/EA/g,""));
-	else
-		parent.initPage(src);
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
 }
 
-function nameClassifier(name, separator)
-{
-  var str = name;
-  var classifierName;
-  var node = document.getElementById('name_classifier');
-  if(node != null)
-  {
-    classifierName = node.innerHTML;
-  }
-  if(classifierName != "")
-  {
-   str += separator + classifierName;
-  }
-  
-  return str;
-}
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
 </script>
+<style>
+
+</style>
 </head>
-<body onload="initPage(this);" class="Content">
-<div class="PageBody">
-	
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Context Diagram: Endowment </h1>
+			<!-- <img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../EA3.htm">EarthResource</a> / <a href="EA90.htm">MineralOccurrence</a> / <a href="EA64.htm">Context Diagram: Endowment</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA56.htm">Context Diagram: Commodity</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA58.htm">Context Diagram: CommodityMeasure</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA60.htm">Context Diagram: EarthResource</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA62.htm">Context Diagram: EarthResourceMaterial</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA64.htm">Context Diagram: Endowment</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA66.htm">Context Diagram: ExplorationActivity</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA68.htm">Context Diagram: MineralDepositModel</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA70.htm">Context Diagram: MineralOccurrence</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA72.htm">Context Diagram: MineralSystem</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA74.htm">Context Diagram: OreMeasureObservation</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA76.htm">Context Diagram: Reserve</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA78.htm">Context Diagram: Resource</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA80.htm">Context Diagram: SupergeneProcess</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA82.htm">Context Diagram: TotalProduction</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA84.htm">Context Diagram: UNFCClassification</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA86.htm">Summary Diagram: MineralOccurrence</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA88.htm">Summary Diagram: MineralOccurrence to Mine</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA91.htm">Commodity</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA92.htm">EarthResource</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA93.htm">ExplorationActivity</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA94.htm">MineralOccurrence</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA95.htm">MineralSystem</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA96.htm">OreMeasureObservation</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA97.htm">CommodityMeasure</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA98.htm">EarthResourceDimension</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA99.htm">EarthResourceMaterial</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA100.htm">Endowment</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA101.htm">MineralDepositModel</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA102.htm">OreMeasure</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA103.htm">ProductCommodityMeasure</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA104.htm">Reserve</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA105.htm">Resource</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA106.htm">SupergeneProcess</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA107.htm">TotalProduction</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA108.htm">UNFCClassification</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA109.htm">ClassificationMethodValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA110.htm">CommodityCodeValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA111.htm">EarthResourceMaterialRoleValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA112.htm">ExplorationActivityTypeValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA113.htm">ExplorationResultValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA114.htm">EndUsePotentialValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA115.htm">ImportanceValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA116.htm">MineralDepositTypeValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA117.htm">MineralOccurrenceTypeValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA118.htm">OreMeasureCategoryValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA119.htm">SupergeneProcessTypeValue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA120.htm">UNFCValue</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	<div class=diagram_image> 
 <img src="EA65.png" usemap="#EA65" border="0" />
 
 <MAP NAME="EA65">
-<area shape="rect" coords="215,85,475,155" href="EA96.htm" target="_self">
+<area shape="rect" coords="215,85,475,187" href="EA96.htm" target="_self">
 <area shape="rect" coords="184,206,506,360" href="EA102.htm" target="_self">
 <area shape="rect" coords="228,458,462,536" href="EA100.htm" target="_self">
 </MAP>
-
+ </div>
 	<div class="ObjectTitle">Context Diagram: Endowment : Class diagram</div>
 	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">17/10/2013 12:00:00 AM</td>
+			<td width="85%" class="ObjectDetailsValue">17/10/2013 00:00:00</td>
 		</tr>
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
-			<td width="85%" class="ObjectDetailsValue">9/11/2022 8:31:08 AM</td>
+			<td width="85%" class="ObjectDetailsValue">9/11/2022 08:31:08</td>
 		</tr>
 		<tr style="padding-top: 10px;">
-			<td width="15%" class="ObjectDetailsTopic"><img src="../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="15%" class="ObjectDetailsTopic"><button onclick="switchProjectProperties()"><img src="../../images/plus03.gif" align="absmiddle" id="proj" /></button>Project:</td>
 			<td width="85%" class="ObjectDetailsValue"></td>			
 		</tr>
 		<tr id="proj00" style="display: none;">
@@ -64,7 +167,7 @@ function nameClassifier(name, separator)
 			<td width="85%" class="ObjectDetailsValue">3.0</td>
 		</tr>
 		<tr>
-			<td width="15%" class="ObjectDetailsTopic"><img src="../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="15%" class="ObjectDetailsTopic"><button onclick="switchAdvancedProperties()"><img src="../../images/plus03.gif" align="absmiddle" id="adv" /></button>Advanced:</td>
 			<td width="85%" class="ObjectDetailsValue"></td>			
 		</tr>
 		<tr id="adv00" style="display: none;">
@@ -74,6 +177,13 @@ function nameClassifier(name, separator)
 	</table>
 	
 </div>
- 
+
+ </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
 </body>
 </html>
+

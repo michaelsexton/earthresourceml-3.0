@@ -181,6 +181,14 @@ The kinds of observable or inferred phenomena required to classify economic and 
     <complexContent>
       <extension base="gsmlb:GeologicFeatureType">
         <sequence>
+          <element maxOccurs="unbounded" name="composition" nillable="true">
+            <complexType>
+              <sequence>
+                <element ref="er:EarthResourceMaterial"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
           <element minOccurs="0" name="dimension" nillable="true">
             <annotation>
               <documentation>-- Definition --
@@ -340,18 +348,6 @@ Recaps the work which has been done from regional reconnaissance, surface detail
                   <attributeGroup ref="gml:AssociationAttributeGroup"/>
                 </extension>
               </complexContent>
-            </complexType>
-          </element>
-          <element maxOccurs="unbounded" minOccurs="0" name="composition" nillable="true">
-            <annotation>
-              <documentation>-- Definition --
-The material forming the EarthResource.</documentation>
-            </annotation>
-            <complexType>
-              <sequence>
-                <element ref="er:EarthResourceMaterial"/>
-              </sequence>
-              <attribute name="nilReason" type="gml:NilReasonType"/>
             </complexType>
           </element>
           <element maxOccurs="unbounded" name="commodityDescription" type="er:CommodityPropertyType">
@@ -602,7 +598,7 @@ The result of the exploration activity.</documentation>
               </appinfo>
             </annotation>
           </element>
-          <element name="sourceReference" nillable="true" type="cit:CI_Citation_PropertyType">
+          <element maxOccurs="unbounded" minOccurs="0" name="sourceReference" nillable="true" type="cit:CI_Citation_PropertyType">
             <annotation>
               <documentation>-- Definition --
 The reference for the ExplorationActivity.</documentation>
@@ -864,16 +860,28 @@ The observed tonnage and grade measures under a standard code at a specific date
     <complexContent>
       <extension base="gml:AbstractFeatureType">
         <sequence>
-          <element maxOccurs="unbounded" name="oreAmount" type="er:OreMeasurePropertyType">
+          <element name="classificationMethod" type="gml:ReferenceType">
             <annotation>
               <documentation>-- Definition --
-The estimated or calculated amount of ore with the identification of the commodities contained and their grade.</documentation>
+Means of calculating the measurement. 
+
+-- Description --
+EXAMPLE: JORC, PERC, Unspecified, UNESCO/World Bank and the Canadian CIM.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">ClassificationMethodValue</targetCodeList>
+              </appinfo>
             </annotation>
           </element>
           <element minOccurs="0" name="date" type="gml:TimeInstantPropertyType">
             <annotation>
               <documentation>-- Definition --
 Date of calculated or estimated value.</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" name="oreAmount" type="er:OreMeasurePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The estimated or calculated amount of ore with the identification of the commodities contained and their grade.</documentation>
             </annotation>
           </element>
           <element maxOccurs="unbounded" minOccurs="0" name="sourceReference" nillable="true" type="cit:CI_Citation_PropertyType">

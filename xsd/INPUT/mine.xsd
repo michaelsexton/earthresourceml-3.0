@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?><schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/1.0" xmlns:er="http://xmlns.earthresourceml.org/EarthResource/3.0" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:gmlexr="http://www.opengis.net/gml/3.3/exr" xmlns:gsmlb="http://www.opengis.net/gsml/4.1/GeoSciML-Basic" xmlns:swe="http://www.opengis.net/swe/2.0" elementFormDefault="qualified" targetNamespace="http://xmlns.earthresourceml.org/EarthResource/3.0" version="3.0.0">
   <annotation>
-    <documentation>The Mine package describes a Mine as made up of a number of MiningActivities, which take RawMaterial to produce Products from some Commodity.  The Commodity is associated with a MineralOccurrence, the geological description of the economic resource.</documentation>
+    <documentation>The Mine package describes a Mine as made up of a number of MiningActivities and ProcessingActivities, which take MinedMaterials to produce Products from some Commodity.  The Commodity is associated with a MineralOccurrence, the geological description of the economic resource.
+
+The Mine package also describes resultant MiningWaste from the Activities.</documentation>
   </annotation>
   <include schemaLocation="earthresourceml.xsd"/>
   <include schemaLocation="mineralOccurrence.xsd"/>
@@ -77,7 +79,7 @@ Product(s) are elaborated from mining activity through a processing phase which 
 An excavation carried out for the extraction of mineral deposits.
 
 -- Description --
-&amp;lsquo;True&amp;rsquo; mines are underground workings and open-pit workings (also called open-sky mines) generally for the extraction of metallic commodities. The Mine feature also includes open workings generally for the extraction of industrial minerals, commonly referred to as quarries.</documentation>
+'True' mines are underground workings and open-pit workings (also called open-sky mines) generally for the extraction of metallic commodities. The Mine feature also includes open workings generally for the extraction of industrial minerals, commonly referred to as quarries.</documentation>
     </annotation>
   </element>
   <complexType name="MineType">
@@ -347,6 +349,15 @@ The single Mining Feature Occurence which describes the Mining Feature.</documen
               <appinfo>
                 <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:specification</reversePropertyName>
               </appinfo>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="sourceReference" nillable="true" type="cit:CI_Citation_PropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The source reference of the plant
+
+-- Description --
+Allows citing mine plans or other published or unpublished documents</documentation>
             </annotation>
           </element>
           <element minOccurs="0" name="beginLifespanVersion" nillable="true">
@@ -739,13 +750,10 @@ A processing plant used to process the product from raw mineral.
 Data type indicating whether the Plant Name is the preferred name.</documentation>
             </annotation>
           </element>
-          <element maxOccurs="unbounded" name="status" type="gml:ReferenceType">
+          <element name="status" type="gml:ReferenceType">
             <annotation>
               <documentation>-- Definition --
-The operating status of the processing plant over time.
-
--- Description --
-A historical record of the status of the processing plant.</documentation>
+The current operating status of the processing plant.</documentation>
               <appinfo>
                 <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">ProcessingPlantStatusValue</targetCodeList>
               </appinfo>
@@ -839,14 +847,17 @@ Product(s) are elaborated from mining activity through a processing phase which 
 Description of a source reference(s) for the product information.  eg, a published or unpublished document</documentation>
             </annotation>
           </element>
-          <element maxOccurs="unbounded" minOccurs="0" name="productMeasure" nillable="true" type="gml:ReferenceType">
+          <element maxOccurs="unbounded" minOccurs="0" name="productMeasure" nillable="true">
             <annotation>
               <documentation>-- Definition --
 On which commodity(ies) contained in the ore, the elaborated product is based.</documentation>
-              <appinfo>
-                <targetElement xmlns="http://www.opengis.net/gml/3.2">er:ProductCommodityMeasure</targetElement>
-              </appinfo>
             </annotation>
+            <complexType>
+              <sequence>
+                <element ref="er:ProductCommodityMeasure"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
           </element>
           <element minOccurs="0" name="production" nillable="true">
             <annotation>
