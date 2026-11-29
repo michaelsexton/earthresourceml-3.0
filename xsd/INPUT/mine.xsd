@@ -1,0 +1,968 @@
+<?xml version="1.0" encoding="UTF-8"?><schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/1.0" xmlns:er="http://xmlns.earthresourceml.org/EarthResource/3.0" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:gmlexr="http://www.opengis.net/gml/3.3/exr" xmlns:gsmlb="http://www.opengis.net/gsml/4.1/GeoSciML-Basic" xmlns:swe="http://www.opengis.net/swe/2.0" elementFormDefault="qualified" targetNamespace="http://xmlns.earthresourceml.org/EarthResource/3.0" version="3.0.0">
+  <annotation>
+    <documentation>The Mine package describes a Mine as made up of a number of MiningActivities and ProcessingActivities, which take MinedMaterials to produce Products from some Commodity.  The Commodity is associated with a MineralOccurrence, the geological description of the economic resource.
+
+The Mine package also describes resultant MiningWaste from the Activities.</documentation>
+  </annotation>
+  <include schemaLocation="earthresourceml.xsd"/>
+  <include schemaLocation="mineralOccurrence.xsd"/>
+  <import namespace="http://standards.iso.org/iso/19115/-3/cit/1.0" schemaLocation="https://schemas.isotc211.org/19115/-3/cit/1.0/cit.xsd"/>
+  <import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>
+  <import namespace="http://www.opengis.net/gml/3.3/exr" schemaLocation="http://schemas.opengis.net/gml/3.3/extdEncRule.xsd"/>
+  <import namespace="http://www.opengis.net/gsml/4.1/GeoSciML-Basic" schemaLocation="http://schemas.opengis.net/gsml/4.1/geoSciMLBasic.xsd"/>
+  <import namespace="http://www.opengis.net/swe/2.0" schemaLocation="http://schemas.opengis.net/sweCommon/2.0/swe.xsd"/>
+  <!--XML Schema document created by ShapeChange - http://shapechange.net/-->
+  <element abstract="true" name="Activity" substitutionGroup="er:MiningFeature" type="er:ActivityType">
+    <annotation>
+      <documentation>-- Definition --
+The process of extracting or processing metallic or non-metallic mineral deposits from the Earth. 
+
+-- Description --
+This is a generic Class which contains MiningActivity and ProcessingActivity.</documentation>
+    </annotation>
+  </element>
+  <complexType abstract="true" name="ActivityType">
+    <complexContent>
+      <extension base="er:MiningFeatureType">
+        <sequence>
+          <element name="activityDuration" nillable="true" type="gml:TimePeriodPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Period, or extent in time, of  the activity. 
+
+-- Description --
+The beginning of the activity links the TM_Period to the TM_Instant at which it starts.  The ending links the TM_Period to the TM_Instant at which it ends.  For a variety of reasons, the position of the TM_Instant designated by 'begin' or 'end' may be indeterminate.</documentation>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="oreProcessed" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The amount of ore processed by the activity.</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="swe:Quantity"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="producedWaste" nillable="true" type="er:MiningWastePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Waste products from a mining or processing activity, through a processing phase.</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="producedMaterial" nillable="true" type="er:ProductPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Product(s) are elaborated from mining activity through a processing phase which may be as simple as extraction. The product of a mine s.s. (excavation) is the mined ore or mined material. The product of a mine s.l. (excavation plus processing plant) is a concentrate containing one or several commodities at various grades for metallic ores. A product can also be dimension stone for ornamental rocks.</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="ActivityPropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:Activity"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="Mine" substitutionGroup="er:MiningFeature" type="er:MineType">
+    <annotation>
+      <documentation>-- Definition --
+An excavation carried out for the extraction of mineral deposits.
+
+-- Description --
+'True' mines are underground workings and open-pit workings (also called open-sky mines) generally for the extraction of metallic commodities. The Mine feature also includes open workings generally for the extraction of industrial minerals, commonly referred to as quarries.</documentation>
+    </annotation>
+  </element>
+  <complexType name="MineType">
+    <complexContent>
+      <extension base="er:MiningFeatureType">
+        <sequence>
+          <element maxOccurs="unbounded" name="mineName" type="er:MineNamePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Data type indicating whether the Mine Name is the preferred name.</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" name="status" type="er:MineStatusPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The operating status of the mine over time.
+
+-- Description --
+A historical record of the status of the mine as it has progressed through development cycles.</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="relatedMine" nillable="true" type="er:MinePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+A related mine.
+
+
+-- Description --
+A mine currently exploited may result from the resumption and the extension of a – or several – former or older (abandoned) mine(s). Mines need not aggregate to form other mines, they may just be associated in some way or another (eg the Kalgoorlie SuperPit is associated with its preceding mines).</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="relatedActivity" nillable="true" type="er:MiningActivityPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The MiningActivity associated with the Mine
+
+-- Description --
+
+A series of related activities may be a period where the mine was an operating underground mine, which then went into care and maintenance and was reopened with an open pit mine.</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="relatedPlant" nillable="true" type="er:ProcessingPlantPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+
+Any processing plant that processes ore from the mine
+
+-- Description --
+
+A smelter or refinery that processes ore from the mine. May not necessarily be nearby the mine feature</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="MinePropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:Mine"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="MineName" substitutionGroup="gml:AbstractObject" type="er:MineNameType">
+    <annotation>
+      <documentation>-- Definition --
+A data type indicating the Mine Name and whether it is the preferred name.</documentation>
+    </annotation>
+  </element>
+  <complexType name="MineNameType">
+    <sequence>
+      <element name="isPreferred" type="boolean">
+        <annotation>
+          <documentation>-- Definition --
+A boolean operator indicating if the value in mineName is the preferred name of the mine.</documentation>
+        </annotation>
+      </element>
+      <element name="mineName" type="string">
+        <annotation>
+          <documentation>-- Definition --
+The name of the mine</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="MineNamePropertyType">
+    <sequence>
+      <element ref="er:MineName"/>
+    </sequence>
+  </complexType>
+  <element name="MineStatus" substitutionGroup="gml:AbstractObject" type="er:MineStatusType">
+    <annotation>
+      <documentation>-- Definition --
+A data type indicating the Mine Status as it changes through time.</documentation>
+    </annotation>
+  </element>
+  <complexType name="MineStatusType">
+    <sequence>
+      <element name="startDate" nillable="true" type="gml:TimeInstantPropertyType">
+        <annotation>
+          <documentation>-- Definition --
+Date the mine commenced the status</documentation>
+        </annotation>
+      </element>
+      <element minOccurs="0" name="endDate" nillable="true" type="gml:TimeInstantPropertyType">
+        <annotation>
+          <documentation>-- Definition --
+Date the mine ended the status</documentation>
+        </annotation>
+      </element>
+      <element name="status" type="gml:ReferenceType">
+        <annotation>
+          <documentation>-- Definition --
+The operating status of the mine, from a controlled vocabulary.</documentation>
+          <appinfo>
+            <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">MineStatusValue</targetCodeList>
+          </appinfo>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="MineStatusPropertyType">
+    <sequence>
+      <element ref="er:MineStatus"/>
+    </sequence>
+  </complexType>
+  <element name="MinedMaterial" substitutionGroup="gml:AbstractObject" type="er:MinedMaterialType">
+    <annotation>
+      <documentation>-- Definition --
+A data type to describe the raw material of a mining activity.</documentation>
+    </annotation>
+  </element>
+  <complexType name="MinedMaterialType">
+    <sequence>
+      <element name="material">
+        <annotation>
+          <documentation>-- Definition --
+Uses EarthMaterial to describe the MinedMaterial material.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:EarthMaterial"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element name="minedMaterialRole" type="gml:ReferenceType">
+        <annotation>
+          <documentation>-- Definition --
+Role the EarthMaterial plays in the MiningActivity (eg gangue, ore).</documentation>
+          <appinfo>
+            <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">MinedMaterialRoleValue</targetCodeList>
+          </appinfo>
+        </annotation>
+      </element>
+      <element minOccurs="0" name="proportion" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+Proportion of the minedMaterial playing the rawMaterialRole in the MiningActivity.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="MinedMaterialPropertyType">
+    <sequence>
+      <element ref="er:MinedMaterial"/>
+    </sequence>
+  </complexType>
+  <element name="MiningActivity" substitutionGroup="er:Activity" type="er:MiningActivityType">
+    <annotation>
+      <documentation>-- Definition --
+The process of extracting metallic or non-metallic mineral deposits from the Earth. 
+
+-- Description --
+The term may also include preliminary treatment eg. cleaning or sizing.</documentation>
+    </annotation>
+  </element>
+  <complexType name="MiningActivityType">
+    <complexContent>
+      <extension base="er:ActivityType">
+        <sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="miningType" nillable="true" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The type of mining activity.
+
+-- Description --
+EXAMPLE: Open Cut, Underground Mine, multiple, unspecified, processing activity (eg Ore Processing) or production.  Using activity to distinguish between the extraction, processing and production activities allows distinguishing between ore mined/grade/recovery, ore treated/grade/recovery and produced payable/plant recovery.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">MiningActivityTypeValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="rawMaterial" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+An ore is rarely extracted or mined alone. It is most of the time accompanied by a variable quantity of gangue, very slightly mineralized or completely barren, composed of non-metallic minerals (sometimes of interest) and/or altered host-rock(s).</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element ref="er:MinedMaterial"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
+          <element name="associatedMine" nillable="true" type="er:MinePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The mine where the Mining Activity takes, or took, place.
+
+-- Description --
+
+The mine feature at which the mining activity is taking place</documentation>
+            </annotation>
+          </element>
+          <element name="deposit" nillable="true" type="er:MineralOccurrencePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The deposit to which the mining activity is associated.</documentation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:resourceExtraction</reversePropertyName>
+              </appinfo>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="MiningActivityPropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:MiningActivity"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element abstract="true" name="MiningFeature" substitutionGroup="gml:AbstractFeature" type="er:MiningFeatureType">
+    <annotation>
+      <documentation>-- Definition --
+The process of recovering metallic, non-metallic mineral, or industrial rock deposits from the Earth, for the upstream and midstream value chain that transforms raw materials into finished materials to be used in manufacturing and other industries.
+
+-- Description --
+The term may also include preliminary treatment eg. cleaning or sizing.</documentation>
+    </annotation>
+  </element>
+  <complexType abstract="true" name="MiningFeatureType">
+    <complexContent>
+      <extension base="gml:AbstractFeatureType">
+        <sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="occurrence" nillable="true" type="er:MiningFeatureOccurrencePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The single Mining Feature Occurence which describes the Mining Feature.</documentation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:specification</reversePropertyName>
+              </appinfo>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="sourceReference" nillable="true" type="cit:CI_Citation_PropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The source reference of the plant
+
+-- Description --
+Allows citing mine plans or other published or unpublished documents</documentation>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="beginLifespanVersion" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+Date and time at which this version of the spatial object was inserted or changed in the spatial data set</documentation>
+            </annotation>
+            <complexType>
+              <simpleContent>
+                <extension base="dateTime">
+                  <attribute name="nilReason" type="gml:NilReasonType"/>
+                </extension>
+              </simpleContent>
+            </complexType>
+          </element>
+          <element minOccurs="0" name="endLifespanVersion" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+Date and time at which this version of the spatial object was superseded or retired in the spatial data set.</documentation>
+            </annotation>
+            <complexType>
+              <simpleContent>
+                <extension base="dateTime">
+                  <attribute name="nilReason" type="gml:NilReasonType"/>
+                </extension>
+              </simpleContent>
+            </complexType>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="MiningFeaturePropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:MiningFeature"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="MiningFeatureOccurrence" substitutionGroup="gml:AbstractFeature" type="er:MiningFeatureOccurrenceType">
+    <annotation>
+      <documentation>-- Definition --
+A spatial representation of a MiningFeature
+
+-- Description --
+A MiningFeatureOccurrence provides a link between a notional feature (description package) and one spatial representation of it, or part of it. The MiningFeatureOccurrence carries a geometry or location and the association with a Mining Feature provides specification of all the other descriptors. Geometry is obtained through the shape association to GM_Object.</documentation>
+    </annotation>
+  </element>
+  <complexType name="MiningFeatureOccurrenceType">
+    <complexContent>
+      <extension base="gml:AbstractFeatureType">
+        <sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="observationMethod" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The method that was used to identify the MiningFeatureOccurrence. 
+
+-- Description --
+EXAMPLE: digitised,  Global Positioning System, published map, fieldObservation, downhole survey, aerial photography, field survey. 
+This corresponds (loosely) to ISO19115 Lineage.Statement</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="swe:Category"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element minOccurs="0" name="positionalAccuracy" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+Quantitative values define the radius of an uncertainty buffer around a MiningFeatureOccurrence.
+
+-- Description --
+EXAMPLE: a positionalAccuracy of 100 m for a line feature defines a buffer polygon of total width 200 m centred on the line.  
+Corresponds to ISO19115 DQ_PositionalAccuracy.</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="swe:Quantity"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element minOccurs="0" name="resolutionRepresentativeFraction" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+Reciprocal of equivalent scale of resolution for delineation of a feature's geometry. 
+
+-- Description --
+This is in contrast to positionalAccuracy which is a measure of how well a feature is located relative to other features in the geographic reference system.</documentation>
+            </annotation>
+            <complexType>
+              <simpleContent>
+                <extension base="integer">
+                  <attribute name="nilReason" type="gml:NilReasonType"/>
+                </extension>
+              </simpleContent>
+            </complexType>
+          </element>
+          <element name="specification" type="er:MiningFeaturePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Indicates the MiningFeature that the occurrence specifies.
+
+-- Description --
+Points to any number of MiningFeatureOccurrences which are occurrences of the Miningfeature.  MiningFeatureOccurrences may all be from a single map or from several maps, or reflect different levels of detail, eg point, area, 3D volume.</documentation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:occurrence</reversePropertyName>
+              </appinfo>
+            </annotation>
+          </element>
+          <element name="shape" type="gml:GeometryPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The geometry of the Mining Feature Occurrence</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="MiningFeatureOccurrencePropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:MiningFeatureOccurrence"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="MiningWaste" substitutionGroup="er:MiningFeature" type="er:MiningWasteType">
+    <annotation>
+      <documentation>-- Definition --
+Mining-selected waste (or simply mining waste) can be defined as a part of the materials that result from the exploration, mining and processing of substances governed by legislation on mines and quarries.</documentation>
+    </annotation>
+  </element>
+  <complexType name="MiningWasteType">
+    <complexContent>
+      <extension base="er:MiningFeatureType">
+        <sequence>
+          <element name="wasteType" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The type of mining waste.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">MiningWasteTypeValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="material" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The material of which the mining waste is composed.</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="gsmlb:EarthMaterial"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="environmentalImpact" nillable="true" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The potential environmental impact of the mining waste.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">EnvironmentalImpactValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="storageType" nillable="true" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The storage type of the waste eg surface storage, tailings pond, waste dump, covered storage etc.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">WasteStorageTypeValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="miningWasteAmount" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+Measure for amount of waste found within a mining waste feature</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element ref="er:MiningWasteMeasure"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="MiningWastePropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:MiningWaste"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="MiningWasteMeasure" substitutionGroup="gml:AbstractObject" type="er:MiningWasteMeasureType">
+    <annotation>
+      <documentation>-- Definition --
+The evaluation of the potential of a mining waste in terms of base-, precious-, and strategic metals requires an estimation of the volume of the waste, its density, and the grade of remaining commodities, the tonnage figure being most of the time unknown. This calculation should be accompanied by a confidence index.</documentation>
+    </annotation>
+  </element>
+  <complexType name="MiningWasteMeasureType">
+    <sequence>
+      <element name="miningWasteClassificationMethod" type="gml:ReferenceType">
+        <annotation>
+          <documentation>-- Definition --
+The waste classification method used for the measure</documentation>
+          <appinfo>
+            <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">MiningWasteClassificationMethodValue</targetCodeList>
+          </appinfo>
+        </annotation>
+      </element>
+      <element minOccurs="0" name="date" type="gml:TimeInstantPropertyType">
+        <annotation>
+          <documentation>-- Definition --
+The date of the measure</documentation>
+        </annotation>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="sourceReference" nillable="true" type="cit:CI_Citation_PropertyType">
+        <annotation>
+          <documentation>-- Definition --
+The source reference for the measure, whether from company reports, academic publications, or environmental assessments.</documentation>
+        </annotation>
+      </element>
+      <element name="waste">
+        <annotation>
+          <documentation>-- Definition --
+Quantity of the waste measure.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:Quantity"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="dimension" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+Describes the area, density and volume of the waste</documentation>
+        </annotation>
+        <complexType>
+          <sequence>
+            <element ref="er:WasteDimension"/>
+          </sequence>
+          <attribute name="nilReason" type="gml:NilReasonType"/>
+        </complexType>
+      </element>
+      <element maxOccurs="unbounded" name="measureDetails" type="er:CommodityMeasurePropertyType">
+        <annotation>
+          <documentation>-- Definition --
+Estimated values for contained commodity, grade and cut-off for the waste measure.</documentation>
+        </annotation>
+      </element>
+      <element minOccurs="0" name="amountEstimationMethod" nillable="true" type="gml:ReferenceType">
+        <annotation>
+          <documentation>-- Definition --
+Method used to estimate the amount of mining waste.</documentation>
+          <appinfo>
+            <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">AmountEstimationMethodValue</targetCodeList>
+          </appinfo>
+        </annotation>
+      </element>
+      <element minOccurs="0" name="compositionEstimationMethod" nillable="true" type="gml:ReferenceType">
+        <annotation>
+          <documentation>-- Definition --
+Method used to assess the composition of the mining waste.</documentation>
+          <appinfo>
+            <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">CompositionEstimationMethodValue</targetCodeList>
+          </appinfo>
+        </annotation>
+      </element>
+      <element minOccurs="0" name="proposedExtractionMethod" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+Proposed method to extract the mining waste, for example, excavation or leaching.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:Category"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="MiningWasteMeasurePropertyType">
+    <sequence>
+      <element ref="er:MiningWasteMeasure"/>
+    </sequence>
+  </complexType>
+  <element name="ProcessingActivity" substitutionGroup="er:Activity" type="er:ProcessingActivityType">
+    <annotation>
+      <documentation>-- Definition --
+The processing of metallic or non-metallic mineral deposits.</documentation>
+    </annotation>
+  </element>
+  <complexType name="ProcessingActivityType">
+    <complexContent>
+      <extension base="er:ActivityType">
+        <sequence>
+          <element maxOccurs="unbounded" minOccurs="0" name="processingType" nillable="true" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The type of processing activity.
+
+-- Description --
+EXAMPLE: smelting, refining.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">ProcessingActivityTypeValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element name="associatedPlant" nillable="true" type="er:ProcessingPlantPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Processing plant associated with the processing activity</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="feedMaterial" nillable="true">
+            <annotation>
+              <documentation>-- Definition -- 
+The mined material consumed by the processing activity</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element ref="er:MinedMaterial"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="feedProduct" nillable="true" type="er:ProductPropertyType">
+            <annotation>
+              <documentation>-- Definition -- 
+The feed product material consumed by the processing activity, e.g. alumina consumed by aluminium smelting.</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="ProcessingActivityPropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:ProcessingActivity"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="ProcessingPlant" substitutionGroup="er:MiningFeature" type="er:ProcessingPlantType">
+    <annotation>
+      <documentation>-- Definition --
+A processing plant used to process the product from raw mineral.
+
+-- Description --</documentation>
+    </annotation>
+  </element>
+  <complexType name="ProcessingPlantType">
+    <complexContent>
+      <extension base="er:MiningFeatureType">
+        <sequence>
+          <element maxOccurs="unbounded" name="processingPlantName" type="er:ProcessingPlantNamePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Data type indicating whether the Plant Name is the preferred name.</documentation>
+            </annotation>
+          </element>
+          <element name="status" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The current operating status of the processing plant.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">ProcessingPlantStatusValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="relatedActivity" nillable="true" type="er:ProcessingActivityPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+
+The Processing Activity associated with the Processing Plant
+
+-- Description -- 
+
+A series of related activities may be a period where the activity was operating or in care and maintenance, and how much was produced in that time.</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" name="relatedMine" nillable="true" type="er:MinePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+
+Mine that supplies ore to be processed
+
+-- Description --
+
+Any mine that supplies the ore to be processed by the smelter or refinery. May not necessarily be located nearby the processing plant</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="ProcessingPlantPropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:ProcessingPlant"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="ProcessingPlantName" substitutionGroup="gml:AbstractObject" type="er:ProcessingPlantNameType">
+    <annotation>
+      <documentation>-- Definition --
+A data type indicating the Plant Name and whether it is the preferred name.</documentation>
+    </annotation>
+  </element>
+  <complexType name="ProcessingPlantNameType">
+    <sequence>
+      <element name="isPreferred" type="boolean">
+        <annotation>
+          <documentation>-- Definition --
+A boolean operator indicating if the value in processing plant name is the preferred name of the plant.</documentation>
+        </annotation>
+      </element>
+      <element name="processingPlantName" type="string">
+        <annotation>
+          <documentation>-- Definition --
+The name of the plant</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="ProcessingPlantNamePropertyType">
+    <sequence>
+      <element ref="er:ProcessingPlantName"/>
+    </sequence>
+  </complexType>
+  <element name="Product" substitutionGroup="gml:AbstractFeature" type="er:ProductType">
+    <annotation>
+      <documentation>-- Definition --
+Product(s) are elaborated from mining activity through a processing phase which may be as simple as extraction. The product of a mine s.s. (excavation) is a concentrate containing one or several commodities at various grades for metallic ores. A product can also be dimension stone or ornamental rocks.</documentation>
+    </annotation>
+  </element>
+  <complexType name="ProductType">
+    <complexContent>
+      <extension base="gml:AbstractFeatureType">
+        <sequence>
+          <element name="product" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The type of product. 
+
+-- Description --
+Product(s) are elaborated from mining activity through a processing phase which may be as simple as extraction. The product of a mine s.s. (excavation) is the mined ore or mined material. The product of a mine s.l. (excavation plus processing plant) is a concentrate containing one or several commodities at various grades for metallic ores. A product can also be dimension stone for ornamental rocks.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">ProductValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="sourceReference" nillable="true" type="cit:CI_Citation_PropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Description of a source reference(s) for the product information.  eg, a published or unpublished document</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="productMeasure" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+On which commodity(ies) contained in the ore, the elaborated product is based.</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element ref="er:ProductCommodityMeasure"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
+          <element minOccurs="0" name="production" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+Quantity of product produced during the activity.</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="swe:Quantity"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element minOccurs="0" name="recovery" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The percentage of valuable constituent derived from an ore, or of coal from a coal seam; a measure of mining or extraction efficiency. (Recovery rate is usually expressed as a percent).</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="swe:Quantity"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="ProductPropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:Product"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="WasteDimension" substitutionGroup="gml:AbstractObject" type="er:WasteDimensionType">
+    <annotation>
+      <documentation>-- Definition --
+Describes the size and volume of the waste</documentation>
+    </annotation>
+  </element>
+  <complexType name="WasteDimensionType">
+    <sequence>
+      <element minOccurs="0" name="area" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The area of mining waste.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:GSML_QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="volume" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The volume of mining waste.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:GSML_QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="density" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The density of mining waste.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:GSML_QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="WasteDimensionPropertyType">
+    <sequence>
+      <element ref="er:WasteDimension"/>
+    </sequence>
+  </complexType>
+</schema>
