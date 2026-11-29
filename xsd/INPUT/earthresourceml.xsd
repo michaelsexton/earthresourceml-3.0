@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:er="http://xmlns.earthresourceml.org/EarthResource/3.0" xmlns:gsmlb="http://www.opengis.net/gsml/4.1/GeoSciML-Basic" xmlns:swe="http://www.opengis.net/swe/2.0" elementFormDefault="qualified" targetNamespace="http://xmlns.earthresourceml.org/EarthResource/3.0" version="3.0.0">
+  <annotation>
+    <documentation>The EarthResourceML application schema is a data transfer standard for delivery of mineral occurrence and mining activity information related to a mineral occurrence.  This includes locations and descriptions of mines, mined and processed materials, and waste products.</documentation>
+  </annotation>
+  <include schemaLocation="mine.xsd"/>
+  <include schemaLocation="mineralOccurrence.xsd"/>
+  <import namespace="http://www.opengis.net/gsml/4.1/GeoSciML-Basic" schemaLocation="http://schemas.opengis.net/gsml/4.1/geoSciMLBasic.xsd"/>
+  <import namespace="http://www.opengis.net/swe/2.0" schemaLocation="http://schemas.opengis.net/sweCommon/2.0/swe.xsd"/>
+  <!--XML Schema document created by ShapeChange - http://shapechange.net/-->
+</schema>

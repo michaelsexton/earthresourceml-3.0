@@ -1,0 +1,1110 @@
+<?xml version="1.0" encoding="UTF-8"?><schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:cit="http://standards.iso.org/iso/19115/-3/cit/1.0" xmlns:er="http://xmlns.earthresourceml.org/EarthResource/3.0" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:gmlexr="http://www.opengis.net/gml/3.3/exr" xmlns:gsmlb="http://www.opengis.net/gsml/4.1/GeoSciML-Basic" xmlns:swe="http://www.opengis.net/swe/2.0" elementFormDefault="qualified" targetNamespace="http://xmlns.earthresourceml.org/EarthResource/3.0" version="3.0.0">
+  <annotation>
+    <documentation>The MineralOccurrence package explicitly models the properties of those features commonly stored in mineral resource databases.  These are economic or sub-economic concentrations of commodities that may, but need not, have had mining activity associated with them. 
+
+The MineralOccurrence package key points are:
+1) Describes Earth Resources independent of associated human activities (i.e. mining); 
+2) Caters for description of Earth Resource using mineral deposit models that describe the actual deposit type; mineral systems that describe the processes associated with deposit formation; and supergene processes; 
+3) Utilises GeoSciML Mapped Feature to describe spatial representation and Earth Material to describe host, raw and associated materials; 
+4) Provides the ability to describe commodity resources formally or informally.</documentation>
+  </annotation>
+  <include schemaLocation="earthresourceml.xsd"/>
+  <include schemaLocation="mine.xsd"/>
+  <import namespace="http://standards.iso.org/iso/19115/-3/cit/1.0" schemaLocation="https://schemas.isotc211.org/19115/-3/cit/1.0/cit.xsd"/>
+  <import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>
+  <import namespace="http://www.opengis.net/gml/3.3/exr" schemaLocation="http://schemas.opengis.net/gml/3.3/extdEncRule.xsd"/>
+  <import namespace="http://www.opengis.net/gsml/4.1/GeoSciML-Basic" schemaLocation="http://schemas.opengis.net/gsml/4.1/geoSciMLBasic.xsd"/>
+  <import namespace="http://www.opengis.net/swe/2.0" schemaLocation="http://schemas.opengis.net/sweCommon/2.0/swe.xsd"/>
+  <!--XML Schema document created by ShapeChange - http://shapechange.net/-->
+  <element name="Commodity" substitutionGroup="gml:AbstractFeature" type="er:CommodityType">
+    <annotation>
+      <documentation>-- Definition --
+The material of economic interest in the EarthResource</documentation>
+    </annotation>
+  </element>
+  <complexType name="CommodityType">
+    <complexContent>
+      <extension base="gml:AbstractFeatureType">
+        <sequence>
+          <element name="commodity" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The earth resource commodity (eg Cu, Au, Dimension Stone).</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">CommodityCodeValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="commodityImportance" nillable="true" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The importance of the deposit for the commodity.
+
+-- Description --
+Several commodities may be of interest inside a deposit. A deposit may be a very large deposit for one commodity (this commodity is the main one) and only a medium-sized deposit for some other commodities. Such a ranking is based on a statistical study of a large set of deposits throughout the world to ensure that it is valid. It is made using histograms allowing for each commodity to define class boundaries and what is a super large, a large, a medium-sized etc deposit for this commodity. This classification is based on the potential or endowment: reserves + resources.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">ImportanceValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="commodityRank" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The rank of the commodity. 
+
+-- Description --
+Commodity rank is based on endowment, i.e. (cumulated) past production + reserves (not including past production) + resources, or if the deposit has never been exploited, reserves + resources. A statistical comparison with a large set of deposits throughout the world enables the determination of the deposit as class A (very large), B (large), or C (medium-sized) for a particular commodity, and also which commodity is the main one, the 2nd one, etc. The rank of a commodity is thus not based on political or economic considerations.</documentation>
+            </annotation>
+            <complexType>
+              <simpleContent>
+                <extension base="integer">
+                  <attribute name="nilReason" type="gml:NilReasonType"/>
+                </extension>
+              </simpleContent>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="endUsePotential" nillable="true" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The end-use potential of the mineral.
+
+-- Description --
+EXAMPLE:  for energy, fertilizer, building raw material.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">EndUsePotentialValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="source" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The deposit/resource from which the commodity comes.</documentation>
+              <appinfo>
+                <targetElement xmlns="http://www.opengis.net/gml/3.2">er:EarthResource</targetElement>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:commodityDescription</reversePropertyName>
+              </appinfo>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="CommodityPropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:Commodity"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="CommodityMeasure" substitutionGroup="gml:AbstractObject" type="er:CommodityMeasureType">
+    <annotation>
+      <documentation>-- Definition --
+A measure of the amount of the commodity based on a Reserve, Resource or Endowment calculation.</documentation>
+    </annotation>
+  </element>
+  <complexType name="CommodityMeasureType">
+    <sequence>
+      <element minOccurs="0" name="commodityAmount" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The amount of the commodity</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:Quantity"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="cutOffGrade" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The cut off grade used for calculating the commodity measure.
+
+-- Description --
+The lowest concentration of a mineralized material that qualifies as ore in a given deposit (adapted from Neuendorf, 2005).</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:Quantity"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="grade" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The grade of the commodity.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:Quantity"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element name="commodityOfInterest" type="gml:ReferenceType">
+        <annotation>
+          <documentation>-- Definition --
+The commodity to which the CommodityMeasure refers.</documentation>
+          <appinfo>
+            <targetElement xmlns="http://www.opengis.net/gml/3.2">er:Commodity</targetElement>
+          </appinfo>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="CommodityMeasurePropertyType">
+    <sequence>
+      <element ref="er:CommodityMeasure"/>
+    </sequence>
+  </complexType>
+  <element abstract="true" name="EarthResource" substitutionGroup="gsmlb:GeologicFeature" type="er:EarthResourceType">
+    <annotation>
+      <documentation>-- Definition --
+The kinds of observable or inferred phenomena required to classify economic and non-economic earth resources. EarthResource is generalized from GeoSciML GeologicFeature.</documentation>
+    </annotation>
+  </element>
+  <complexType abstract="true" name="EarthResourceType">
+    <complexContent>
+      <extension base="gsmlb:GeologicFeatureType">
+        <sequence>
+          <element minOccurs="0" name="dimension" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The size/volume of the earth resource</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element ref="er:EarthResourceDimension"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="expression" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+An indicator of whether an EarthResource appears on the surface or has been detected under cover rocks.</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="swe:Category"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="form" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The orebodies typical physical and structural relationship to wallrocks and associated rocks.
+
+-- Description --
+EXAMPLE: stratiform, stratabound, cross-cutting, vein, intrusive contact etc</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="swe:Category"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="linearOrientation" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The linear orientation of the Earth Resource.
+
+-- Description --
+EXAMPLE: Plunge etc</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element ref="gsmlb:GSML_LinearOrientation"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="planarOrientation" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The planar orientation of the Earth Resource.
+
+-- Description --
+EXAMPLE: Dip/Dip Direction etc</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element ref="gsmlb:GSML_PlanarOrientation"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="shape" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The typical geometrical shape of the Earth Resource.
+
+-- Description --
+EXAMPLE: lenticular, pipelike, irregular etc</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="swe:Category"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="sourceReference" nillable="true" type="cit:CI_Citation_PropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The source or reference for the Earth Resource.</documentation>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="beginLifespanVersion" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+Date and time at which this version of the spatial object was inserted or changed in the spatial data set.</documentation>
+            </annotation>
+            <complexType>
+              <simpleContent>
+                <extension base="dateTime">
+                  <attribute name="nilReason" type="gml:NilReasonType"/>
+                </extension>
+              </simpleContent>
+            </complexType>
+          </element>
+          <element minOccurs="0" name="endLifespanVersion" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+Date and time at which this version of the spatial object was superseded or retired in the spatial data set.</documentation>
+            </annotation>
+            <complexType>
+              <simpleContent>
+                <extension base="dateTime">
+                  <attribute name="nilReason" type="gml:NilReasonType"/>
+                </extension>
+              </simpleContent>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="explorationHistory" nillable="true" type="er:ExplorationActivityPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Chronological list of surveys undertaken to better define the potential of a mineral occurrence. 
+
+-- Description --
+Recaps the work which has been done from regional reconnaissance, surface detailed prospecting, subsurface prospecting, assessment of the resource, to evaluation of the ore deposit. Depending on the work done on occurrences and prospects, allows an estimate of the 'still to be discovered' potential of an area. A detailed assessment with no result would lead to a pessimistic opinion.</documentation>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="parent" nillable="true" type="er:EarthResourcePropertyType">
+            <annotation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:child</reversePropertyName>
+              </appinfo>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="child" nillable="true">
+            <annotation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:parent</reversePropertyName>
+              </appinfo>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractFeatureMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="er:EarthResource"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="composition" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+The material forming the EarthResource.</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element ref="er:EarthResourceMaterial"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" name="commodityDescription" type="er:CommodityPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The commodities present in the resource, ranked by importance order.
+
+-- Description --
+Determining the rank of a commodity is not as simple as it may look: not only the tonnage (expressed in tons of metal) has to be taken into account, but also the scarcity and thus the price of the commodity. A deposit containing 500,000 t Cu and only 50 t Au will be classified as an Au-(Cu) deposit.</documentation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:source</reversePropertyName>
+              </appinfo>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="EarthResourcePropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:EarthResource"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="EarthResourceDimension" substitutionGroup="gml:AbstractObject" type="er:EarthResourceDimensionType">
+    <annotation>
+      <documentation>-- Definition --
+Describes the size and volume of the earth resource</documentation>
+    </annotation>
+  </element>
+  <complexType name="EarthResourceDimensionType">
+    <sequence>
+      <element minOccurs="0" name="area" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The area of the Earth Resource</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:GSML_QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="depth" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The depth of the Earth Resource</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:GSML_QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="depthOfCover" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The depth of cover for the Earth Resource, if it is not expressed at surface.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:GSML_QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="length" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The length of the Earth Resource</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:GSML_QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="width" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The width of the Earth Resource</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:GSML_QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="EarthResourceDimensionPropertyType">
+    <sequence>
+      <element ref="er:EarthResourceDimension"/>
+    </sequence>
+  </complexType>
+  <element name="EarthResourceMaterial" substitutionGroup="gml:AbstractObject" type="er:EarthResourceMaterialType">
+    <annotation>
+      <documentation>-- Definition --
+Identifies the material found in the earth or produced from earth material that is of economic interest.</documentation>
+    </annotation>
+  </element>
+  <complexType name="EarthResourceMaterialType">
+    <sequence>
+      <element name="earthResourceMaterialRole" type="gml:ReferenceType">
+        <annotation>
+          <documentation>-- Definition --
+The role the EarthMaterial plays in the EarthResource (eg host rock, alteration product, primary, secondary).</documentation>
+          <appinfo>
+            <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">EarthResourceMaterialRoleValue</targetCodeList>
+          </appinfo>
+        </annotation>
+      </element>
+      <element name="material">
+        <annotation>
+          <documentation>-- Definition --
+Uses EarthMaterial to describe the EarthResourceMaterial material.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:EarthMaterial"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="proportion" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The proportion of the EarthResourceMaterial in the EarthResource.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="EarthResourceMaterialPropertyType">
+    <sequence>
+      <element ref="er:EarthResourceMaterial"/>
+    </sequence>
+  </complexType>
+  <element name="Endowment" substitutionGroup="er:OreMeasure" type="er:EndowmentType">
+    <annotation>
+      <documentation>-- Definition --
+The quantity of a mineral (or a group of minerals for industrial rocks) in accumulations (deposits) meeting specified physical characteristics such as quality, size and depth.
+
+-- Description --
+Usually includes Resources, as unlike the latter, it does not have to have prospects for "eventual economic extraction". It often includes the total amount of a commodity originally introduced to a particular location during the deposit forming processes - and thus can include resources, reserves, past production and mining and metallurgical losses.</documentation>
+    </annotation>
+  </element>
+  <complexType name="EndowmentType">
+    <complexContent>
+      <extension base="er:OreMeasureType">
+        <sequence>
+          <element minOccurs="0" name="includesReserves" type="boolean">
+            <annotation>
+              <documentation>-- Definition --
+A flag indicating if the estimate includes the reserves value.</documentation>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="includesResources" type="boolean">
+            <annotation>
+              <documentation>-- Definition --
+A flag indicating if the estimate includes the resources value.</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="EndowmentPropertyType">
+    <sequence>
+      <element ref="er:Endowment"/>
+    </sequence>
+  </complexType>
+  <element name="ExplorationActivity" substitutionGroup="gml:AbstractFeature" type="er:ExplorationActivityType">
+    <annotation>
+      <documentation>-- Definition --
+A period of exploration activity.</documentation>
+    </annotation>
+  </element>
+  <complexType name="ExplorationActivityType">
+    <complexContent>
+      <extension base="gml:AbstractFeatureType">
+        <sequence>
+          <element name="activityType" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The type of exploration activity.
+
+-- Description --
+EXAMPLE: geological mapping, drilling, geophysical surveys, geochemical mapping etc.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">ExplorationActivityTypeValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element name="activityDuration" nillable="true" type="gml:TimePeriodPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Period, or extent in time, of  the exploration activity. 
+
+-- Description --
+The beginning of the activity links the TM_Period to the TM_Instant at which it starts. The ending links the TM_Period to the TM_Instant at which it ends. For a variety of reasons the position of the TM_Instant designated by 'begin' or 'end' may be indeterminate.</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="explorationResult" nillable="true" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The result of the exploration activity.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">ExplorationResultValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element name="sourceReference" nillable="true" type="cit:CI_Citation_PropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The reference for the ExplorationActivity.</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="ExplorationActivityPropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:ExplorationActivity"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="MineralDepositModel" substitutionGroup="gml:AbstractObject" type="er:MineralDepositModelType">
+    <annotation>
+      <documentation>-- Definition --
+Systematically arranged information describing the essential attributes of a class of mineral deposits. It may be empirical (descriptive) or theoretical (genetic).</documentation>
+    </annotation>
+  </element>
+  <complexType name="MineralDepositModelType">
+    <sequence>
+      <element maxOccurs="unbounded" minOccurs="0" name="mineralDepositType" nillable="true" type="gml:ReferenceType">
+        <annotation>
+          <documentation>-- Definition --
+Style of mineral occurrence or deposit. 
+
+-- Description --
+Generally a local or regional term. Should be referenced for definitions and descriptions. Single deposit terms may form member of a Mineral Deposit Group in local and regional schemas.</documentation>
+          <appinfo>
+            <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">MineralDepositTypeValue</targetCodeList>
+          </appinfo>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="MineralDepositModelPropertyType">
+    <sequence>
+      <element ref="er:MineralDepositModel"/>
+    </sequence>
+  </complexType>
+  <element name="MineralOccurrence" substitutionGroup="er:EarthResource" type="er:MineralOccurrenceType">
+    <annotation>
+      <documentation>-- Definition --
+A mineral accumulation in the lithosphere.</documentation>
+    </annotation>
+  </element>
+  <complexType name="MineralOccurrenceType">
+    <complexContent>
+      <extension base="er:EarthResourceType">
+        <sequence>
+          <element name="type" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The type of mineral occurrence. 
+
+-- Description --
+EXAMPLE: prospect, occurrence, mineral deposit, ore deposit.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">MineralOccurrenceTypeValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="geneticDescription" nillable="true" type="er:MineralSystemPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Provides a description for how the EarthResource formed.</documentation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:resultantResource</reversePropertyName>
+              </appinfo>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="oreEstimate" nillable="true">
+            <annotation>
+              <documentation>-- Definition -- The observation of a collection of estimates or calculations of ore, with the identified commodities and their grade</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractFeatureMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="er:OreMeasureObservation"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="resourceExtraction" nillable="true" type="er:MiningActivityPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+One or more periods of mining activity of the earth resource. 
+
+-- Description --
+Indicates if this resource is the subject of exploitation, and if so of which type. Depending on several factors (type of mineralization, size, grade, shape, depth, etc.) one or several (combined) methods may be used, including off site methods, surface mining (among which methods related to the exploitation of alluvial/eluvial deposits), underground mining. Knowledge about these methods is important as it may be strongly related to the quantity and type of wastes and environmental impacts generated by the extraction.</documentation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:deposit</reversePropertyName>
+              </appinfo>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="classification" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+Classification of the MineralOccurrence
+
+-- Description --
+Systematically arranged information describing the essential attributes of a class of mineral deposits. May be empirical (descriptive) or theoretical (genetic).</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element ref="er:MineralDepositModel"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="supergeneModification" nillable="true">
+            <annotation>
+              <documentation>-- Definition --
+A supergene process which would allow a metal enrichment produced by the chemical remobilisation of metals in an oxidised or transitional environment.</documentation>
+            </annotation>
+            <complexType>
+              <sequence>
+                <element ref="er:SupergeneProcess"/>
+              </sequence>
+              <attribute name="nilReason" type="gml:NilReasonType"/>
+            </complexType>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="MineralOccurrencePropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:MineralOccurrence"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="MineralSystem" substitutionGroup="gml:AbstractFeature" type="er:MineralSystemType">
+    <annotation>
+      <documentation>-- Definition --
+All geological features that control the generation and preservation of mineral deposits.</documentation>
+    </annotation>
+  </element>
+  <complexType name="MineralSystemType">
+    <complexContent>
+      <extension base="gml:AbstractFeatureType">
+        <sequence>
+          <element name="associationType">
+            <annotation>
+              <documentation>-- Definition --
+High level  term describing the characteristics of a mineral system, indicative of the processes involved and resulting deposits.</documentation>
+            </annotation>
+            <complexType>
+              <complexContent>
+                <extension base="gml:AbstractMemberType">
+                  <sequence minOccurs="0">
+                    <element ref="swe:Category"/>
+                  </sequence>
+                  <attributeGroup ref="gml:AssociationAttributeGroup"/>
+                </extension>
+              </complexContent>
+            </complexType>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="resultantResource" nillable="true" type="er:MineralOccurrencePropertyType">
+            <annotation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:geneticDescription</reversePropertyName>
+              </appinfo>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="MineralSystemPropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:MineralSystem"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element abstract="true" name="OreMeasure" substitutionGroup="gml:AbstractObject" type="er:OreMeasureType">
+    <annotation>
+      <documentation>-- Definition --
+The estimate of the Reserve, Resource or Endowment ore amount.</documentation>
+    </annotation>
+  </element>
+  <complexType abstract="true" name="OreMeasureType">
+    <sequence>
+      <element name="ore">
+        <annotation>
+          <documentation>-- Definition --
+Amount of ore.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:Quantity"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="dimension" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+Size of the body used in the calculation.</documentation>
+        </annotation>
+        <complexType>
+          <sequence>
+            <element ref="er:EarthResourceDimension"/>
+          </sequence>
+          <attribute name="nilReason" type="gml:NilReasonType"/>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="proposedExtractionMethod" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The method proposed to extract the commodity.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:Category"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element maxOccurs="unbounded" name="measureDetails" type="er:CommodityMeasurePropertyType">
+        <annotation>
+          <documentation>-- Definition --
+A measure of the amount of each commodity, based on a reserve, resource or endowment calculation. 
+
+-- Description --
+This measure is obtained by multiplying the ore tonnage by the average grade of the commodity within the ore (generally expressed in tons of metal).</documentation>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="OreMeasurePropertyType">
+    <sequence>
+      <element ref="er:OreMeasure"/>
+    </sequence>
+  </complexType>
+  <element name="OreMeasureObservation" substitutionGroup="gml:AbstractFeature" type="er:OreMeasureObservationType">
+    <annotation>
+      <documentation>-- Definition --
+The observed tonnage and grade measures under a standard code at a specific date.</documentation>
+    </annotation>
+  </element>
+  <complexType name="OreMeasureObservationType">
+    <complexContent>
+      <extension base="gml:AbstractFeatureType">
+        <sequence>
+          <element maxOccurs="unbounded" name="oreAmount" type="er:OreMeasurePropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The estimated or calculated amount of ore with the identification of the commodities contained and their grade.</documentation>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="date" type="gml:TimeInstantPropertyType">
+            <annotation>
+              <documentation>-- Definition --
+Date of calculated or estimated value.</documentation>
+            </annotation>
+          </element>
+          <element maxOccurs="unbounded" minOccurs="0" name="sourceReference" nillable="true" type="cit:CI_Citation_PropertyType">
+            <annotation>
+              <documentation>-- Definition --
+The reference for the OreMeasureObservation.</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="OreMeasureObservationPropertyType">
+    <sequence minOccurs="0">
+      <element ref="er:OreMeasureObservation"/>
+    </sequence>
+    <attributeGroup ref="gml:AssociationAttributeGroup"/>
+    <attributeGroup ref="gml:OwnershipAttributeGroup"/>
+  </complexType>
+  <element name="ProductCommodityMeasure" substitutionGroup="gml:AbstractObject" type="er:ProductCommodityMeasureType">
+    <annotation>
+      <documentation>-- Definition --
+A measure of the amount of commodity</documentation>
+    </annotation>
+  </element>
+  <complexType name="ProductCommodityMeasureType">
+    <sequence>
+      <element name="grade">
+        <annotation>
+          <documentation>-- Definition --
+The relative quantity or percentage of ore mineral content in an orebody. (Could be feed grade, ore grade, etc).</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:Quantity"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element name="sourceCommodity" type="gml:ReferenceType">
+        <annotation>
+          <documentation>-- Definition --
+The commodity to which the ProductCommodityMeasure refers.</documentation>
+          <appinfo>
+            <targetElement xmlns="http://www.opengis.net/gml/3.2">er:Commodity</targetElement>
+          </appinfo>
+        </annotation>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="ProductCommodityMeasurePropertyType">
+    <sequence>
+      <element ref="er:ProductCommodityMeasure"/>
+    </sequence>
+  </complexType>
+  <element name="Reserve" substitutionGroup="er:OreMeasure" type="er:ReserveType">
+    <annotation>
+      <documentation>-- Definition --
+The economically mineable part of a Measured and/or Indicated Mineral Resource. 
+
+-- Description --
+It includes diluting materials and allowances for losses, which may occur when the material is mined. "Marketable Coal Reserves" may be reported in conjunction with, but not instead of, reports of Ore (Coal) Reserves. "Saleable product" (e.g. for industrial minerals) can be reported in conjunction with ore reserve.
+Synonyms: Ore Reserve; Coal Reserve (s); Diamond (or gemstone) Ore Reserve; Mineral Reserves (not preferred, should be stated that used to mean the same as JORC’s Ore Reserve); Mineable production estimates</documentation>
+    </annotation>
+  </element>
+  <complexType name="ReserveType">
+    <complexContent>
+      <extension base="er:OreMeasureType">
+        <sequence>
+          <element name="category" type="gml:ReferenceType">
+            <annotation>
+              <documentation>jorcClassification: -- Definition --
+The level of confidence of the estimate (proved or probable).</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">OreMeasureCategoryValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="ReservePropertyType">
+    <sequence>
+      <element ref="er:Reserve"/>
+    </sequence>
+  </complexType>
+  <element name="Resource" substitutionGroup="er:OreMeasure" type="er:ResourceType">
+    <annotation>
+      <documentation>-- Definition --
+An accumulation of material of intrinsic economic interest in or on the Earth’s crust in such form, quality and quantity that there are reasonable prospects for economic extraction.
+
+-- Description --
+Synonyms: Mineral Resource; Coal Resource (s); Diamond (Gemstone) Resource; Potentially Mineable Mineralisation.</documentation>
+    </annotation>
+  </element>
+  <complexType name="ResourceType">
+    <complexContent>
+      <extension base="er:OreMeasureType">
+        <sequence>
+          <element name="category" type="gml:ReferenceType">
+            <annotation>
+              <documentation>jorcClassification: -- Definition --
+Indication of whether the resource is measured, indicated,  or inferred.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">OreMeasureCategoryValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+          <element minOccurs="0" name="includesReserves" type="boolean">
+            <annotation>
+              <documentation>-- Definition --
+A flag indicating whether the estimate of resources includes reserve values.</documentation>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="ResourcePropertyType">
+    <sequence>
+      <element ref="er:Resource"/>
+    </sequence>
+  </complexType>
+  <element name="SupergeneProcess" substitutionGroup="gml:AbstractObject" type="er:SupergeneProcessType">
+    <annotation>
+      <documentation>-- Definition --
+Metal enrichment produced by the chemical remobilisation of metals in an oxidised or transitional environment.</documentation>
+    </annotation>
+  </element>
+  <complexType name="SupergeneProcessType">
+    <sequence>
+      <element name="type" nillable="true" type="gml:ReferenceType">
+        <annotation>
+          <documentation>-- Definition --
+Type of supergene process. Examples are oxidation, leaching, enrichment etc.</documentation>
+          <appinfo>
+            <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">SupergeneProcessTypeValue</targetCodeList>
+          </appinfo>
+        </annotation>
+      </element>
+      <element maxOccurs="unbounded" minOccurs="0" name="material" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The description of the material (rock, soil) that constitutes the supergene process.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="gsmlb:EarthMaterial"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+      <element minOccurs="0" name="depth" nillable="true">
+        <annotation>
+          <documentation>-- Definition --
+The depth at which the supergene processes occurred.</documentation>
+        </annotation>
+        <complexType>
+          <complexContent>
+            <extension base="gml:AbstractMemberType">
+              <sequence minOccurs="0">
+                <element ref="swe:QuantityRange"/>
+              </sequence>
+              <attributeGroup ref="gml:AssociationAttributeGroup"/>
+            </extension>
+          </complexContent>
+        </complexType>
+      </element>
+    </sequence>
+  </complexType>
+  <complexType name="SupergeneProcessPropertyType">
+    <sequence>
+      <element ref="er:SupergeneProcess"/>
+    </sequence>
+  </complexType>
+  <element name="TotalProduction" substitutionGroup="er:OreMeasure" type="er:TotalProductionType">
+    <annotation>
+      <documentation>-- Definition --
+The total production is the cumulated past production of the mine since its opening.
+
+-- Description --
+The total production represents the cumulated amount of ore extracted from the mine during the different episodes of production. For each exploited commodity, the grade is given as an averaged value for the whole period of production.</documentation>
+    </annotation>
+  </element>
+  <complexType name="TotalProductionType">
+    <complexContent>
+      <extension base="er:OreMeasureType">
+        <sequence/>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="TotalProductionPropertyType">
+    <sequence>
+      <element ref="er:TotalProduction"/>
+    </sequence>
+  </complexType>
+  <element name="UNFCClassification" substitutionGroup="er:OreMeasure" type="er:UNFCClassificationType">
+    <annotation>
+      <documentation>-- Definition --
+The categorisation of mineral reserves and resources according to the UN Framework Classification (2009).</documentation>
+    </annotation>
+  </element>
+  <complexType name="UNFCClassificationType">
+    <complexContent>
+      <extension base="er:OreMeasureType">
+        <sequence>
+          <element name="category" type="gml:ReferenceType">
+            <annotation>
+              <documentation>-- Definition --
+The UNFC value for the mineral reserves and resources (2009).</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">UNFCValue</targetCodeList>
+              </appinfo>
+            </annotation>
+          </element>
+        </sequence>
+      </extension>
+    </complexContent>
+  </complexType>
+  <complexType name="UNFCClassificationPropertyType">
+    <sequence>
+      <element ref="er:UNFCClassification"/>
+    </sequence>
+  </complexType>
+</schema>
