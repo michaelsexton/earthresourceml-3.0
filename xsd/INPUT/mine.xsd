@@ -113,12 +113,9 @@ A mine currently exploited may result from the resumption and the extension of a
           </element>
           <element maxOccurs="unbounded" minOccurs="0" name="relatedActivity" nillable="true" type="er:MiningActivityPropertyType">
             <annotation>
-              <documentation>-- Definition --
-The MiningActivity associated with the Mine
-
--- Description --
-
-A series of related activities may be a period where the mine was an operating underground mine, which then went into care and maintenance and was reopened with an open pit mine.</documentation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:associatedMine</reversePropertyName>
+              </appinfo>
             </annotation>
           </element>
           <element maxOccurs="unbounded" minOccurs="0" name="relatedPlant" nillable="true" type="er:ProcessingPlantPropertyType">
@@ -307,6 +304,9 @@ The mine where the Mining Activity takes, or took, place.
 -- Description --
 
 The mine feature at which the mining activity is taking place</documentation>
+              <appinfo>
+                <reversePropertyName xmlns="http://www.opengis.net/gml/3.2">er:relatedActivity</reversePropertyName>
+              </appinfo>
             </annotation>
           </element>
           <element name="deposit" nillable="true" type="er:MineralOccurrencePropertyType">
