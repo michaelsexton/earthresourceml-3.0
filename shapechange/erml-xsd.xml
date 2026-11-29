@@ -18,7 +18,7 @@
 
   <input>
     <parameter name="inputModelType" value="EA7"/>
-    <parameter name="inputFile" value="erml.qea"/>
+    <parameter name="inputFile" value="C:\W10Dev\workspace\earthresourceml-3.0\erml.qea"/>
 
     <!-- Only the EarthResource application schema (and its Mine and MineralOccurrence leaves).
          The file holds about 50 other schemas (GeoSciML, SWE, HollowWorld, ...): they are read
@@ -38,13 +38,13 @@
 
   <log>
     <parameter name="reportLevel" value="INFO"/>
-    <parameter name="logFile" value="shapechange/results/log.xml"/>
+    <parameter name="logFile" value="C:\W10Dev\workspace\earthresourceml-3.0\shapechange\results\log.xml"/>
   </log>
 
   <targets>
     <!-- ShapeChange 2.x/3.x use class="de.interactive_instruments.ShapeChange.Target.XmlSchema.XmlSchema" -->
     <TargetXmlSchema class="de.interactive_instruments.shapechange.core.target.xmlschema.XmlSchema" mode="enabled">
-      <targetParameter name="outputDirectory" value="shapechange/results/xsd"/>
+      <targetParameter name="outputDirectory" value="C:\W10Dev\workspace\earthresourceml-3.0\xsd"/>
       <targetParameter name="defaultEncodingRule" value="iso19136_2007_INSPIRE_Extensions"/>
       <!-- Sorts types by name in each XSD; properties keep their sequenceNumber order. -->
       <targetParameter name="sortedOutput" value="true"/>
