@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>Mine::MiningFeature</title>
+<title>Mine::MiningFeatureOccurrence</title>
 <link href="../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -64,12 +64,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> Mine::MiningFeature </h1>
+			<h1> Mine::MiningFeatureOccurrence </h1>
 			<!-- <img class="header_image" src="../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="EA23.htm">Mine</a> / <a href="EA27.htm">MiningFeature</a></p>
+			<p><a href="EA23.htm">Mine</a> / <a href="EA27.htm">MiningFeatureOccurrence</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -89,15 +89,15 @@
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">MiningFeature  : Public abstract &lt;&lt;FeatureType&gt;&gt; Class</span>
+	<span class="ObjectTitle">MiningFeatureOccurrence  : Public  &lt;&lt;FeatureType&gt;&gt; Class</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">11/11/2008 14:33:44</td>
+			<td width="85%" class="ObjectDetailsValue">11/11/2008 15:13:39</td>
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">27/11/2026 12:42:54</td>
+			<td class="ObjectDetailsValue">20/11/2024 15:15:19</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -114,7 +114,7 @@
 		</tr>
 		<tr id="proj02" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Phase:</td>
-			<td class="ObjectDetailsValue">0</td>
+			<td class="ObjectDetailsValue"></td>
 		</tr>
 		<tr id="proj03" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Status:</td>
@@ -142,22 +142,22 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{A762EEE2-8BF3-4653-A7FD-406B9552A089}</td>
+			<td class="ObjectDetailsValue">{D1333ABB-0022-4569-8DFC-7D14CDD64DE7}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="EA21.htm">Summary Diagram: Mine</a>, <a href="EA3.htm">Context Diagram: Mine</a>, <a href="EA9.htm">Context Diagram: MiningFeature</a>, <a href="EA11.htm">Context Diagram: MiningFeatureOccurrence</a>, <a href="EA13.htm">Context Diagram: MiningWaste</a>, <a href="EA1.htm">Context Diagram: Activity</a>, <a href="EA17.htm">Context Diagram: ProcessingPlant</a></td>
+			<td class="ObjectDetailsValue"><a href="EA21.htm">Summary Diagram: Mine</a>, <a href="EA9.htm">Context Diagram: MiningFeature</a>, <a href="EA11.htm">Context Diagram: MiningFeatureOccurrence</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">-- Definition --&lt;br/&gt;The process of recovering metallic, non-metallic mineral, or industrial rock deposits from the Earth, for the upstream and midstream value chain that transforms raw materials into finished materials to be used in manufacturing and other industries.&lt;br/&gt;&lt;br/&gt;-- Description --&lt;br/&gt;The term may also include preliminary treatment eg. cleaning or sizing.&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">-- Definition --&lt;br/&gt;A spatial representation of a MiningFeature&lt;br/&gt;&lt;br/&gt;-- Description --&lt;br/&gt;A MiningFeatureOccurrence provides a link between a notional feature (description package) and one spatial representation of it, or part of it. The MiningFeatureOccurrence carries a geometry or location and the association with a Mining Feature provides specification of all the other descriptors. Geometry is obtained through the shape association to GM_Object.&lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
 			<li onClick="toggleItem('Attributes');" id="AttributesTitle">Attributes</li>
 			<li onClick="toggleItem('AssociationsTo');" id="AssociationsToTitle">Associations To</li>
+			<li onClick="toggleItem('AssociationsFrom');" id="AssociationsFromTitle">Associations From</li>
 			<li onClick="toggleItem('TaggedVal');" id="TaggedValTitle">Tagged Values</li>
 			<li onClick="toggleItem('CustomProperties');" id="CustomPropertiesTitle">Advanced</li>
-			<li onClick="toggleItem('Links');" id="LinksTitle">Other Links</li>
 		</ul>
 <div class="ItemBody" id="AttributesTable">
 	<table border="0" cellspacing="0" cellpadding="0" class="Table">
@@ -168,25 +168,25 @@
 		</tr>
 						<tr>
 				<td width="50%" class="TableRow">
-					sourceReference
+					observationMethod
 				</td>
 				<td width="25%" class="TableRow">
 					Public 
 				</td>
 				<td width="25%" class="TableRow">
-					CI_Citation
+					Category
 				</td>
 			</tr>
 			<tr>
 				<td class="TableRowBottomDashed"  colspan="3">										
-					inlineOrByReference=inlineOrByReference<br>nillable=true<br>sequenceNumber=2<br>
+					nillable=true<br>sequenceNumber=1<br>
 						<div class="ObjectDetailsNotes"><table>
 	<tr>
 		<td valign="top">
 			<i>Notes: </i><span style="margin-left: .4cm;"> </span>
 		</td>
 		<td>
-			-- Definition --&lt;br/&gt;The source reference of the plant&lt;br/&gt;&lt;br/&gt;-- Description --&lt;br/&gt;Allows citing mine plans or other published or unpublished documents&lt;br/&gt;
+			-- Definition --&lt;br/&gt;The method that was used to identify the MiningFeatureOccurrence. &lt;br/&gt;&lt;br/&gt;-- Description --&lt;br/&gt;EXAMPLE: digitised,&#160;&#160;Global Positioning System, published map, fieldObservation, downhole survey, aerial photography, field survey. &lt;br/&gt;This corresponds (loosely) to ISO19115 Lineage.Statement&lt;br/&gt;&lt;br/&gt;
 		</td>
 	</tr>
 </table></div>
@@ -195,13 +195,40 @@
 				</td>
 			</tr>			<tr>
 				<td width="50%" class="TableRow">
-					beginLifespanVersion
+					positionalAccuracy
 				</td>
 				<td width="25%" class="TableRow">
 					Public 
 				</td>
 				<td width="25%" class="TableRow">
-					DateTime
+					Quantity
+				</td>
+			</tr>
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="3">										
+					nillable=true<br>sequenceNumber=2<br>
+						<div class="ObjectDetailsNotes"><table>
+	<tr>
+		<td valign="top">
+			<i>Notes: </i><span style="margin-left: .4cm;"> </span>
+		</td>
+		<td>
+			-- Definition --&lt;br/&gt;Quantitative values define the radius of an uncertainty buffer around a MiningFeatureOccurrence.&lt;br/&gt;&lt;br/&gt;-- Description --&lt;br/&gt;EXAMPLE: a positionalAccuracy of 100 m for a line feature defines a buffer polygon of total width 200 m centred on the line.&#160;&#160;&lt;br/&gt;Corresponds to ISO19115 DQ_PositionalAccuracy.&lt;br/&gt;&lt;br/&gt;
+		</td>
+	</tr>
+</table></div>
+
+						
+				</td>
+			</tr>			<tr>
+				<td width="50%" class="TableRow">
+					resolutionRepresentativeFraction
+				</td>
+				<td width="25%" class="TableRow">
+					Public 
+				</td>
+				<td width="25%" class="TableRow">
+					Integer
 				</td>
 			</tr>
 			<tr>
@@ -213,34 +240,7 @@
 			<i>Notes: </i><span style="margin-left: .4cm;"> </span>
 		</td>
 		<td>
-			-- Definition --&lt;br/&gt;Date and time at which this version of the spatial object was inserted or changed in the spatial data set&lt;br/&gt;&lt;br/&gt;
-		</td>
-	</tr>
-</table></div>
-
-						
-				</td>
-			</tr>			<tr>
-				<td width="50%" class="TableRow">
-					endLifespanVersion
-				</td>
-				<td width="25%" class="TableRow">
-					Public 
-				</td>
-				<td width="25%" class="TableRow">
-					DateTime
-				</td>
-			</tr>
-			<tr>
-				<td class="TableRowBottomDashed"  colspan="3">										
-					nillable=true<br>sequenceNumber=4<br>
-						<div class="ObjectDetailsNotes"><table>
-	<tr>
-		<td valign="top">
-			<i>Notes: </i><span style="margin-left: .4cm;"> </span>
-		</td>
-		<td>
-			-- Definition --&lt;br/&gt;Date and time at which this version of the spatial object was superseded or retired in the spatial data set.&lt;br/&gt;
+			-- Definition --&lt;br/&gt;Reciprocal of equivalent scale of resolution for delineation of a feature&#39;s geometry. &lt;br/&gt;&lt;br/&gt;-- Description --&lt;br/&gt;This is in contrast to positionalAccuracy which is a measure of how well a feature is located relative to other features in the geographic reference system.&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;
 		</td>
 	</tr>
 </table></div>
@@ -259,7 +259,41 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA28.htm">«FeatureType» MiningFeatureOccurrence</a><br />
+						«type» GM_Object<br />
+						Class &nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> shape<br />
+						-- Definition --
+The geometry of the Mining Feature Occurrence	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../images/minus03.gif" align="absmiddle" id="DetailsImageLink37" /></button>Details:
+							<div id="detailsDIVLink37" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+
+			</table>
+		</div>
+		<div class="ItemBody" id="AssociationsFromTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA26.htm">«FeatureType» MiningFeature</a><br />
 						Class &nbsp;
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -278,8 +312,8 @@ The single Mining Feature Occurence which describes the Mining Feature.
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../images/minus03.gif" align="absmiddle" id="DetailsImageLink39" /></button>Details:
-							<div id="detailsDIVLink39" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../images/minus03.gif" align="absmiddle" id="DetailsImageLink38" /></button>Details:
+							<div id="detailsDIVLink38" class="DetailsDiv" >
 							<div class="ObjectDetailsNotes">a description association that links a notional mining feature with any number of occurrence features.&#160;&#160;A mining feature, such as a Mine may be linked to mining feature occurrences from a number of different maps or as a point, area or 3D mine plans.&#160;&#160;A mining feature occurrence, however is always associated with only a single description (MiningFeature).&lt;br/&gt;&lt;br/&gt;</div>
 
 							</div>
@@ -350,47 +384,7 @@ The single Mining Feature Occurence which describes the Mining Feature.
 
 
 			</table>
-		</div>		<div class="ItemBody" id="LinksTable">
-			<table class="Table ea_table">
-				<tr>
-					<td width="30%" class="TableHeading">Object</td>
-					<td width="10%" class="TableHeading">Type</td>
-					<td width="10%" class="TableHeading">Connection</td>
-					<td width="10%" class="TableHeading">Direction</td>
-					<td width="40%" class="TableHeading">Notes</td>
-				</tr>
-				<tr>
-					<td width="30%" class="TableRow" valign="top"><a href="EA24.htm">«FeatureType» ProductionActivity</a></td>
-					<td width="10%" class="TableRow" valign="top">Class</td>
-					<td width="10%" class="TableRow" valign="top">Generalization</td>
-					<td width="10%" class="TableRow" valign="top">From</td>
-					<td width="40%" class="TableRow" valign="top">&nbsp;</td>
-				</tr>
-				<tr>
-					<td width="30%" class="TableRow" valign="top"><a href="EA29.htm">«FeatureType» MiningWaste</a></td>
-					<td width="10%" class="TableRow" valign="top">Class</td>
-					<td width="10%" class="TableRow" valign="top">Generalization</td>
-					<td width="10%" class="TableRow" valign="top">From</td>
-					<td width="40%" class="TableRow" valign="top">&nbsp;</td>
-				</tr>
-				<tr>
-					<td width="30%" class="TableRow" valign="top"><a href="EA31.htm">«FeatureType» ProcessingPlant</a></td>
-					<td width="10%" class="TableRow" valign="top">Class</td>
-					<td width="10%" class="TableRow" valign="top">Generalization</td>
-					<td width="10%" class="TableRow" valign="top">From</td>
-					<td width="40%" class="TableRow" valign="top">&nbsp;</td>
-				</tr>
-				<tr>
-					<td width="30%" class="TableRow" valign="top"><a href="EA25.htm">«FeatureType» Mine</a></td>
-					<td width="10%" class="TableRow" valign="top">Class</td>
-					<td width="10%" class="TableRow" valign="top">Generalization</td>
-					<td width="10%" class="TableRow" valign="top">From</td>
-					<td width="40%" class="TableRow" valign="top">&nbsp;</td>
-				</tr>
-
-			</table>
-		</div>
-	</div>
+		</div>	</div>
  </div>
  </td>
 				</tr>
