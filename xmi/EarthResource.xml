@@ -497,13 +497,13 @@
 				<packagedElement xmi:type="uml:Class" xmi:id="EAID_C17DE9C8_576A_43dc_B075_605B979CDA35" name="CompositionEstimationMethodValue"/>
 				<packagedElement xmi:type="uml:Class" xmi:id="EAID_301E2413_8B41_443e_80B9_53FCC2311782" name="EnvironmentalImpactValue"/>
 				<packagedElement xmi:type="uml:Class" xmi:id="EAID_E45CB1CC_EE1E_40f0_83C4_3EEA5E912C19" name="MineStatusValue"/>
+				<packagedElement xmi:type="uml:Class" xmi:id="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E" name="MinedMaterialRoleValue"/>
 				<packagedElement xmi:type="uml:Class" xmi:id="EAID_91C3B0FF_62D7_41b5_8B2E_98464B611747" name="MiningActivityTypeValue"/>
 				<packagedElement xmi:type="uml:Class" xmi:id="EAID_2BCAE5AE_B734_400c_86A5_C569B0BB1126" name="MiningWasteClassificationMethodValue"/>
 				<packagedElement xmi:type="uml:Class" xmi:id="EAID_B6D36BC7_614A_4f6b_BB2C_471F090929FD" name="MiningWasteTypeValue"/>
 				<packagedElement xmi:type="uml:Class" xmi:id="EAID_7FA2487E_C938_4f35_9689_22D6DB129457" name="ProcessingActivityTypeValue"/>
 				<packagedElement xmi:type="uml:Class" xmi:id="EAID_AD2F834E_94FA_463f_A264_88366A295342" name="ProcessingPlantStatusValue"/>
 				<packagedElement xmi:type="uml:Class" xmi:id="EAID_AA80E8B0_B5E0_4c1c_BE57_B1CDED2D9EEC" name="ProductValue"/>
-				<packagedElement xmi:type="uml:Class" xmi:id="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E" name="MinedMaterialRoleValue"/>
 				<packagedElement xmi:type="uml:Class" xmi:id="EAID_D8FA5997_2ECB_48ce_B497_9BBDFEC0A5A6" name="WasteStorageTypeValue"/>
 				<elementImport xmi:type="uml:ElementImport" xmi:id="EAID_39BD4BB0_BB53_4aa6_A669_B4A6F80355C9" importedElement="EAPK_1ECA25EF_2DD3_4181_BA29_50C1A2B4B4BA"/>
 				<elementImport xmi:type="uml:ElementImport" xmi:id="EAID_9A18C059_FF7E_4a1e_8274_D81634527C38" importedElement="EAPK_DC914CA1_F9E1_4fc0_86EB_D483C9CE6331"/>
@@ -4588,8 +4588,8 @@
 			</element>
 			<element xmi:idref="EAID_F7036A61_BAEB_4e88_953D_696B60CFC3A1" xmi:type="uml:Class" name="ProcessingPlantStatus" scope="public">
 				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="14" ea_localid="8747" ea_eleType="element"/>
-				<properties documentation="-- Definition --&#xA;A data type indicating the Mine Status as it changes through time." isSpecification="false" sType="Class" nType="0" scope="public" stereotype="DataType" isRoot="false" isLeaf="false" isAbstract="false" isActive="false"/>
-				<project author="CGI Interoperability Working Group" version="3.0" created="2026-11-30 09:28:20" modified="2026-11-30 09:28:32" complexity="1" status="Proposed"/>
+				<properties documentation="-- Definition --&#xA;A data type indicating the ProcessingPlantStatus as it changes through time." isSpecification="false" sType="Class" nType="0" scope="public" stereotype="DataType" isRoot="false" isLeaf="false" isAbstract="false" isActive="false"/>
+				<project author="CGI Interoperability Working Group" version="3.0" created="2026-11-30 09:28:20" modified="2026-12-02 09:24:55" complexity="1" status="Proposed"/>
 				<code product_name="Java" gentype="Java"/>
 				<style appearance="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=0;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
 				<tags>
@@ -4610,7 +4610,7 @@
 				<attributes>
 					<attribute xmi:idref="EAID_55590E7A_3139_45b2_A05F_D4257856F4C6" name="startDate" scope="Public">
 						<initial/>
-						<documentation value="-- Definition --&#xA;Date the mine commenced the status"/>
+						<documentation value="-- Definition --&#xA;Date the processing plant commenced the status"/>
 						<model ea_localid="11322" ea_guid="{55590E7A-3139-45b2-A05F-D4257856F4C6}"/>
 						<properties type="TM_Instant" derived="0" precision="0" collection="false" length="0" static="0" duplicates="0" changeability="changeable"/>
 						<coords ordered="0" scale="0"/>
@@ -4628,7 +4628,7 @@
 					</attribute>
 					<attribute xmi:idref="EAID_3017DF86_8445_47b6_A3E5_FEC52B908F3F" name="endDate" scope="Public">
 						<initial/>
-						<documentation value="-- Definition --&#xA;Date the mine ended the status&#xA;"/>
+						<documentation value="-- Definition --&#xA;Date the processing plant ended the status&#xA;"/>
 						<model ea_localid="11323" ea_guid="{3017DF86-8445-47b6-A3E5-FEC52B908F3F}"/>
 						<properties type="TM_Instant" derived="0" precision="0" collection="false" length="0" static="0" duplicates="0" changeability="changeable"/>
 						<coords ordered="0" scale="0"/>
@@ -4646,7 +4646,7 @@
 					</attribute>
 					<attribute xmi:idref="EAID_39929333_43B9_4403_A154_6E8924183BFE" name="status" scope="Public">
 						<initial/>
-						<documentation value="-- Definition --&#xA;The operating status of the mine, from a controlled vocabulary."/>
+						<documentation value="-- Definition --&#xA;The operating status of the processing plant, from a controlled vocabulary."/>
 						<model ea_localid="11324" ea_guid="{39929333-43B9-4403-A154-6E8924183BFE}"/>
 						<properties type="ProcessingPlantStatus" derived="0" precision="0" collection="false" length="0" static="0" duplicates="0" changeability="changeable"/>
 						<coords ordered="0" scale="0"/>
@@ -4797,8 +4797,27 @@
 				<xrefs value="$XREFPROP=$XID={0ACCD213-626D-493c-BBA1-EE299D76BFAF}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$DES=@STEREO;Name=CodeList;GUID={356E40E4-6D46-463a-AE33-B8548BBDD455};FQName=GML::CodeList;@ENDSTEREO;$DES;$CLT={E45CB1CC-EE1E-40f0-83C4-3EEA5E912C19}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;$XREFPROP=$XID={6CE43F4E-1D40-4456-9C6B-5D416D03BB5F}$XID;$NAM=CustomProperties$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$DES=@PROP=@NAME=isActive@ENDNAME;@TYPE=Boolean@ENDTYPE;@VALU=@ENDVALU;@PRMT=@ENDPRMT;@ENDPROP;$DES;$CLT={E45CB1CC-EE1E-40f0-83C4-3EEA5E912C19}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 				<extendedProperties tagged="0" package_name="Mine"/>
 			</element>
+			<element xmi:idref="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E" xmi:type="uml:Class" name="MinedMaterialRoleValue" scope="public">
+				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="20" ea_localid="40" ea_eleType="element"/>
+				<properties documentation="-- Definition --&#xA;Role the EarthMaterial plays in the MiningActivity (eg gangue, ore)." isSpecification="false" sType="Class" nType="0" scope="public" stereotype="CodeList" isRoot="false" isLeaf="false" isAbstract="false" isActive="false"/>
+				<project author="CGI Interoperability Working Group" version="3.0" created="2007-05-02 08:35:35" modified="2026-11-27 14:47:31" complexity="1" status="Proposed"/>
+				<code gentype="Java"/>
+				<style appearance="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=0;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
+				<tags>
+					<tag xmi:id="EAID_0BE3FA2A_C6FA_72c6_893A_3F7B2200B689" name="asDictionary" value="true#NOTES#Values: true&#xA;Default: true&#xA;Description: Encode code list as externally managed dictionary (applies to ISO 19136:2007 encoding rule). Always true in INSPIRE.&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
+					<tag xmi:id="EAID_ED33D65F_A86C_38a8_971D_070F3A65C100" name="byValuePropertyType" value="false#NOTES#Values: true,false&#xA;Default: false&#xA;Description: enforce the 'by value' property pattern without xl&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
+					<tag xmi:id="EAID_8263DA07_E0D7_8de0_99AC_8CA005B05F92" name="codeSpace" value="#NOTES#Description: URI that identifies the authority for this dictionary and its members&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
+					<tag xmi:id="EAID_9A6A5AF9_17C9_9317_AC5B_009B5A27EA1E" name="dictionaryIdentifier" value="#NOTES#Description: URI that identifies this dictionary&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
+					<tag xmi:id="EAID_26B33348_EA35_ebea_BE76_D4FB3AC4FA1E" name="isCollection" value="false#NOTES#Values: true,false&#xA;Default: false&#xA;Description: attribute group gml:AggregationAttributeGroup is a&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
+					<tag xmi:id="EAID_0160DC54_FD04_c2fd_B8EF_501358CD7360" name="memberIdentifierStem" value="#NOTES#Description: URI stem used for dictionary members&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
+					<tag xmi:id="EAID_F9638764_2171_9421_8E41_3C107FABCFC4" name="noPropertyType" value="false#NOTES#Values: true,false&#xA;Default: false&#xA;Description: suppress automatic creation of *PropertyType compl&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
+					<tag xmi:id="EAID_BCD3CBEE_1E9E_551e_8BE1_E5F9D85EF375" name="xsdEncodingRule" value="iso19136_2007_INSPIRE_Extensions#NOTES#Values: iso19136_2007 | iso19139_2007 | iso19136_2007_INSPIRE_Extensions&#xA;Default: iso19136_2007&#xA;Description: XML Schema encoding rule to apply&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
+				</tags>
+				<xrefs value="$XREFPROP=$XID={7D389E38-8CAC-4910-B1A0-DBE5EBCAF9F1}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$DES=@STEREO;Name=CodeList;GUID={356E40E4-6D46-463a-AE33-B8548BBDD455};FQName=GML::CodeList;@ENDSTEREO;$DES;$CLT={14A0805B-133F-4e7f-B4EF-CF520BE43D4E}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;$XREFPROP=$XID={3FC3D17D-35B3-4796-BEA7-8A3EBB3362A7}$XID;$NAM=CustomProperties$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$DES=@PROP=@NAME=isActive@ENDNAME;@TYPE=Boolean@ENDTYPE;@VALU=@ENDVALU;@PRMT=@ENDPRMT;@ENDPROP;$DES;$CLT={14A0805B-133F-4e7f-B4EF-CF520BE43D4E}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
+				<extendedProperties tagged="0" package_name="Mine"/>
+			</element>
 			<element xmi:idref="EAID_91C3B0FF_62D7_41b5_8B2E_98464B611747" xmi:type="uml:Class" name="MiningActivityTypeValue" scope="public">
-				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="20" ea_localid="48" ea_eleType="element"/>
+				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="21" ea_localid="48" ea_eleType="element"/>
 				<properties documentation="-- Definition --&#xA;The type of mining activity.  " isSpecification="false" sType="Class" nType="0" scope="public" stereotype="CodeList" isRoot="false" isLeaf="false" isAbstract="false" isActive="false"/>
 				<project author="CGI Interoperability Working Group" version="3.0" created="2007-05-02 08:17:20" modified="2026-11-27 14:46:52" complexity="1" status="Proposed"/>
 				<code gentype="Java"/>
@@ -4817,7 +4836,7 @@
 				<extendedProperties tagged="0" package_name="Mine"/>
 			</element>
 			<element xmi:idref="EAID_2BCAE5AE_B734_400c_86A5_C569B0BB1126" xmi:type="uml:Class" name="MiningWasteClassificationMethodValue" scope="public">
-				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="21" ea_localid="42" ea_eleType="element"/>
+				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="22" ea_localid="42" ea_eleType="element"/>
 				<properties documentation="-- Definition --&#xA;The value proposed for the method used for waste classification" isSpecification="false" sType="Class" nType="0" scope="public" stereotype="CodeList" isRoot="false" isLeaf="false" isAbstract="false" isActive="false"/>
 				<project author="CGI Interoperability Working Group" version="3.0" phase="1.0" created="2018-05-23 17:15:16" modified="2026-11-27 14:46:58" complexity="1" status="Proposed"/>
 				<code gentype="Java"/>
@@ -4830,7 +4849,7 @@
 				<extendedProperties tagged="0" package_name="Mine"/>
 			</element>
 			<element xmi:idref="EAID_B6D36BC7_614A_4f6b_BB2C_471F090929FD" xmi:type="uml:Class" name="MiningWasteTypeValue" scope="public">
-				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="22" ea_localid="57" ea_eleType="element"/>
+				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="23" ea_localid="57" ea_eleType="element"/>
 				<properties documentation="-- Definition --&#xA;The type of mining waste." isSpecification="false" sType="Class" nType="0" scope="public" stereotype="CodeList" isRoot="false" isLeaf="false" isAbstract="false" isActive="false"/>
 				<project author="CGI Interoperability Working Group" version="3.0" created="2011-04-18 11:33:52" modified="2026-11-27 14:47:06" complexity="1" status="Proposed"/>
 				<code gentype="Java"/>
@@ -4846,7 +4865,7 @@
 				<extendedProperties tagged="0" package_name="Mine"/>
 			</element>
 			<element xmi:idref="EAID_7FA2487E_C938_4f35_9689_22D6DB129457" xmi:type="uml:Class" name="ProcessingActivityTypeValue" scope="public">
-				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="23" ea_localid="47" ea_eleType="element"/>
+				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="24" ea_localid="47" ea_eleType="element"/>
 				<properties documentation="-- Definition --&#xA;Values indicating the type of processing or transformation carried out during a processing or transformation activity." isSpecification="false" sType="Class" nType="0" scope="public" stereotype="CodeList" isRoot="false" isLeaf="false" isAbstract="false" isActive="false"/>
 				<project author="CGI Interoperability Working Group" version="3.0" created="2009-12-23 13:16:09" modified="2026-11-27 14:47:11" complexity="1" status="Proposed"/>
 				<code gentype="Java"/>
@@ -4865,7 +4884,7 @@
 				<extendedProperties tagged="0" package_name="Mine"/>
 			</element>
 			<element xmi:idref="EAID_AD2F834E_94FA_463f_A264_88366A295342" xmi:type="uml:Class" name="ProcessingPlantStatusValue" scope="public">
-				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="24" ea_localid="53" ea_eleType="element"/>
+				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="25" ea_localid="53" ea_eleType="element"/>
 				<properties documentation="-- Definition --&#xA;Values indicating the operational status of the plant." isSpecification="false" sType="Class" nType="0" scope="public" stereotype="CodeList" isRoot="false" isLeaf="false" isAbstract="false" isActive="false"/>
 				<project author="CGI Interoperability Working Group" version="3.0" created="2018-05-23 16:05:32" modified="2026-11-27 14:47:21" complexity="1" status="Proposed"/>
 				<code gentype="Java"/>
@@ -4884,7 +4903,7 @@
 				<extendedProperties tagged="0" package_name="Mine"/>
 			</element>
 			<element xmi:idref="EAID_AA80E8B0_B5E0_4c1c_BE57_B1CDED2D9EEC" xmi:type="uml:Class" name="ProductValue" scope="public">
-				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="25" ea_localid="52" ea_eleType="element"/>
+				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="26" ea_localid="52" ea_eleType="element"/>
 				<properties documentation="-- Definition --&#xA;A list of terms defining the type of product. &#xA;&#xA;-- Description --&#xA;Product(s) are elaborated from mining activity through a processing phase which may be as simple as extraction. The product of a mine s.s. (excavation) is a concentrate containing one or several commodities at various grades for metallic ores. A product can also be dimension stone for ornamental rocks. " isSpecification="false" sType="Class" nType="0" scope="public" stereotype="CodeList" isRoot="false" isLeaf="false" isAbstract="false" isActive="false"/>
 				<project author="CGI Interoperability Working Group" version="3.0" created="2011-02-01 12:02:06" modified="2026-11-27 14:47:26" complexity="1" status="Proposed"/>
 				<code gentype="Java"/>
@@ -4897,25 +4916,6 @@
 					<tag xmi:id="EAID_BCD3CBEE_1E9E_551e_A02B_D7BF6BFBBA6D" name="xsdEncodingRule" value="iso19136_2007_INSPIRE_Extensions#NOTES#Values: iso19136_2007 | iso19139_2007 | iso19136_2007_INSPIRE_Extensions&#xA;Default: iso19136_2007&#xA;Description: XML Schema encoding rule to apply&#xA;" modelElement="EAID_AA80E8B0_B5E0_4c1c_BE57_B1CDED2D9EEC"/>
 				</tags>
 				<xrefs value="$XREFPROP=$XID={0262FA2D-4E73-46dc-A39E-86FBB5FCF1CA}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=CodeList;GUID={E3B09883-96FD-42e2-A552-DA4973A9D751};FQName=GML::CodeList;@ENDSTEREO;$DES;$CLT={AA80E8B0-B5E0-4c1c-BE57-B1CDED2D9EEC}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;$XREFPROP=$XID={A7D506CD-2CE1-4ca3-8031-808A7C401A7B}$XID;$NAM=CustomProperties$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@PROP=@NAME=isActive@ENDNAME;@TYPE=Boolean@ENDTYPE;@VALU=@ENDVALU;@PRMT=@ENDPRMT;@ENDPROP;$DES;$CLT={AA80E8B0-B5E0-4c1c-BE57-B1CDED2D9EEC}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
-				<extendedProperties tagged="0" package_name="Mine"/>
-			</element>
-			<element xmi:idref="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E" xmi:type="uml:Class" name="MinedMaterialRoleValue" scope="public">
-				<model package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" tpos="26" ea_localid="40" ea_eleType="element"/>
-				<properties documentation="-- Definition --&#xA;Role the EarthMaterial plays in the MiningActivity (eg gangue, ore)." isSpecification="false" sType="Class" nType="0" scope="public" stereotype="CodeList" isRoot="false" isLeaf="false" isAbstract="false" isActive="false"/>
-				<project author="CGI Interoperability Working Group" version="3.0" created="2007-05-02 08:35:35" modified="2026-11-27 14:47:31" complexity="1" status="Proposed"/>
-				<code gentype="Java"/>
-				<style appearance="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=0;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
-				<tags>
-					<tag xmi:id="EAID_0BE3FA2A_C6FA_72c6_893A_3F7B2200B689" name="asDictionary" value="true#NOTES#Values: true&#xA;Default: true&#xA;Description: Encode code list as externally managed dictionary (applies to ISO 19136:2007 encoding rule). Always true in INSPIRE.&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
-					<tag xmi:id="EAID_ED33D65F_A86C_38a8_971D_070F3A65C100" name="byValuePropertyType" value="false#NOTES#Values: true,false&#xA;Default: false&#xA;Description: enforce the 'by value' property pattern without xl&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
-					<tag xmi:id="EAID_8263DA07_E0D7_8de0_99AC_8CA005B05F92" name="codeSpace" value="#NOTES#Description: URI that identifies the authority for this dictionary and its members&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
-					<tag xmi:id="EAID_9A6A5AF9_17C9_9317_AC5B_009B5A27EA1E" name="dictionaryIdentifier" value="#NOTES#Description: URI that identifies this dictionary&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
-					<tag xmi:id="EAID_26B33348_EA35_ebea_BE76_D4FB3AC4FA1E" name="isCollection" value="false#NOTES#Values: true,false&#xA;Default: false&#xA;Description: attribute group gml:AggregationAttributeGroup is a&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
-					<tag xmi:id="EAID_0160DC54_FD04_c2fd_B8EF_501358CD7360" name="memberIdentifierStem" value="#NOTES#Description: URI stem used for dictionary members&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
-					<tag xmi:id="EAID_F9638764_2171_9421_8E41_3C107FABCFC4" name="noPropertyType" value="false#NOTES#Values: true,false&#xA;Default: false&#xA;Description: suppress automatic creation of *PropertyType compl&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
-					<tag xmi:id="EAID_BCD3CBEE_1E9E_551e_8BE1_E5F9D85EF375" name="xsdEncodingRule" value="iso19136_2007_INSPIRE_Extensions#NOTES#Values: iso19136_2007 | iso19139_2007 | iso19136_2007_INSPIRE_Extensions&#xA;Default: iso19136_2007&#xA;Description: XML Schema encoding rule to apply&#xA;" modelElement="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E"/>
-				</tags>
-				<xrefs value="$XREFPROP=$XID={7D389E38-8CAC-4910-B1A0-DBE5EBCAF9F1}$XID;$NAM=Stereotypes$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$DES=@STEREO;Name=CodeList;GUID={356E40E4-6D46-463a-AE33-B8548BBDD455};FQName=GML::CodeList;@ENDSTEREO;$DES;$CLT={14A0805B-133F-4e7f-B4EF-CF520BE43D4E}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;$XREFPROP=$XID={3FC3D17D-35B3-4796-BEA7-8A3EBB3362A7}$XID;$NAM=CustomProperties$NAM;$TYP=element property$TYP;$VIS=Public$VIS;$DES=@PROP=@NAME=isActive@ENDNAME;@TYPE=Boolean@ENDTYPE;@VALU=@ENDVALU;@PRMT=@ENDPRMT;@ENDPROP;$DES;$CLT={14A0805B-133F-4e7f-B4EF-CF520BE43D4E}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;"/>
 				<extendedProperties tagged="0" package_name="Mine"/>
 			</element>
 			<element xmi:idref="EAID_D8FA5997_2ECB_48ce_B497_9BBDFEC0A5A6" xmi:type="uml:Class" name="WasteStorageTypeValue" scope="public">
@@ -10755,6 +10755,9 @@
 	<UML_Profile_for_GML_Applications_Schemas:Union base_Class="EAID_E45CB1CC_EE1E_40f0_83C4_3EEA5E912C19" xsdEncodingRule="iso19136_2007_INSPIRE_Extensions" noPropertyType="false"/>
 	<GML:CodeList base_Class="EAID_E45CB1CC_EE1E_40f0_83C4_3EEA5E912C19" asDictionary="true"/>
 	<GML:FeatureType base_Class="EAID_E45CB1CC_EE1E_40f0_83C4_3EEA5E912C19" noPropertyType="false" isCollection="false" byValuePropertyType="false"/>
+	<UML_Profile_for_GML_Applications_Schemas:Union base_Class="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E" xsdEncodingRule="iso19136_2007_INSPIRE_Extensions" noPropertyType="false"/>
+	<GML:CodeList base_Class="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E" asDictionary="true"/>
+	<GML:FeatureType base_Class="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E" noPropertyType="false" isCollection="false" byValuePropertyType="false"/>
 	<UML_Profile_for_GML_Applications_Schemas:Union base_Class="EAID_91C3B0FF_62D7_41b5_8B2E_98464B611747" xsdEncodingRule="iso19136_2007_INSPIRE_Extensions" noPropertyType="false"/>
 	<GML:CodeList base_Class="EAID_91C3B0FF_62D7_41b5_8B2E_98464B611747" asDictionary="true"/>
 	<GML:FeatureType base_Class="EAID_91C3B0FF_62D7_41b5_8B2E_98464B611747" noPropertyType="false" isCollection="false" byValuePropertyType="false"/>
@@ -10769,9 +10772,6 @@
 	<GML:FeatureType base_Class="EAID_AD2F834E_94FA_463f_A264_88366A295342" noPropertyType="false" isCollection="false" byValuePropertyType="false"/>
 	<UML_Profile_for_GML_Applications_Schemas:Union base_Class="EAID_AA80E8B0_B5E0_4c1c_BE57_B1CDED2D9EEC" xsdEncodingRule="iso19136_2007_INSPIRE_Extensions"/>
 	<GML:CodeList base_Class="EAID_AA80E8B0_B5E0_4c1c_BE57_B1CDED2D9EEC" asDictionary="true"/>
-	<UML_Profile_for_GML_Applications_Schemas:Union base_Class="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E" xsdEncodingRule="iso19136_2007_INSPIRE_Extensions" noPropertyType="false"/>
-	<GML:CodeList base_Class="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E" asDictionary="true"/>
-	<GML:FeatureType base_Class="EAID_14A0805B_133F_4e7f_B4EF_CF520BE43D4E" noPropertyType="false" isCollection="false" byValuePropertyType="false"/>
 	<UML_Profile_for_GML_Applications_Schemas:Union base_Class="EAID_D8FA5997_2ECB_48ce_B497_9BBDFEC0A5A6" xsdEncodingRule="iso19136_2007_INSPIRE_Extensions"/>
 	<GML:CodeList base_Class="EAID_D8FA5997_2ECB_48ce_B497_9BBDFEC0A5A6" asDictionary="true"/>
 	<UML_Profile_for_GML_Applications_Schemas:Leaf base_Package="EAPK_91AEEF78_5280_440c_8309_B4EE0F7EC0A9" xsdEncodingRule="iso19136_2007_INSPIRE_Extensions" xsdDocument="mine.xsd"/>

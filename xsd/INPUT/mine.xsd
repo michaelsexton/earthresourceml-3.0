@@ -758,7 +758,7 @@ The name of the plant</documentation>
   <element name="ProcessingPlantStatus" substitutionGroup="gml:AbstractObject" type="er:ProcessingPlantStatusType">
     <annotation>
       <documentation>-- Definition --
-A data type indicating the Mine Status as it changes through time.</documentation>
+A data type indicating the ProcessingPlantStatus as it changes through time.</documentation>
     </annotation>
   </element>
   <complexType name="ProcessingPlantStatusType">
@@ -766,19 +766,19 @@ A data type indicating the Mine Status as it changes through time.</documentatio
       <element name="startDate" nillable="true" type="gml:TimeInstantPropertyType">
         <annotation>
           <documentation>-- Definition --
-Date the mine commenced the status</documentation>
+Date the processing plant commenced the status</documentation>
         </annotation>
       </element>
       <element minOccurs="0" name="endDate" nillable="true" type="gml:TimeInstantPropertyType">
         <annotation>
           <documentation>-- Definition --
-Date the mine ended the status</documentation>
+Date the processing plant ended the status</documentation>
         </annotation>
       </element>
       <element name="status" type="er:ProcessingPlantStatusPropertyType">
         <annotation>
           <documentation>-- Definition --
-The operating status of the mine, from a controlled vocabulary.</documentation>
+The operating status of the processing plant, from a controlled vocabulary.</documentation>
         </annotation>
       </element>
     </sequence>

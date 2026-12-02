@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>MineralOccurrence::MineralSystem</title>
+<title>MineralOccurrence::MineralOccurrence</title>
 <link href="../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -64,12 +64,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> MineralOccurrence::MineralSystem </h1>
+			<h1> MineralOccurrence::MineralOccurrence </h1>
 			<!-- <img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../EA3.htm">EarthResource</a> / <a href="EA90.htm">MineralOccurrence</a> / <a href="EA95.htm">MineralSystem</a></p>
+			<p><a href="../EA3.htm">EarthResource</a> / <a href="EA91.htm">MineralOccurrence</a> / <a href="EA95.htm">MineralOccurrence</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -84,20 +84,20 @@
 					<td class="indexcell">
 						<div class="projectBrowserTitle">Project: </div>
 						<ul>
-<a href="EA90.htm">MineralOccurrence</a></ul>
+<a href="EA91.htm">MineralOccurrence</a></ul>
 
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">MineralSystem  : Public  &lt;&lt;FeatureType&gt;&gt; Class</span>
+	<span class="ObjectTitle">MineralOccurrence  : Public  &lt;&lt;FeatureType&gt;&gt; Class</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">28/03/2007 14:30:23</td>
+			<td width="85%" class="ObjectDetailsValue">28/03/2007 12:08:22</td>
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">20/11/2024 15:14:53</td>
+			<td class="ObjectDetailsValue">20/11/2024 15:14:51</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -142,21 +142,22 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{DEC59503-8C7E-4d8e-9161-5FA7D8C6CACE}</td>
+			<td class="ObjectDetailsValue">{C7016AF3-48EF-461c-92DA-89DAF0A472C7}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="EA86.htm">Summary Diagram: MineralOccurrence</a>, <a href="EA70.htm">Context Diagram: MineralOccurrence</a>, <a href="EA72.htm">Context Diagram: MineralSystem</a></td>
+			<td class="ObjectDetailsValue"><a href="../EA1/EA12.htm">Context Diagram: MiningActivity</a>, <a href="EA89.htm">Summary Diagram: MineralOccurrence to Mine</a>, <a href="EA87.htm">Summary Diagram: MineralOccurrence</a>, <a href="EA61.htm">Context Diagram: EarthResource</a>, <a href="EA69.htm">Context Diagram: MineralDepositModel</a>, <a href="EA71.htm">Context Diagram: MineralOccurrence</a>, <a href="EA73.htm">Context Diagram: MineralSystem</a>, <a href="EA75.htm">Context Diagram: OreMeasureObservation</a>, <a href="EA81.htm">Context Diagram: SupergeneProcess</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">-- Definition --&lt;br/&gt;All geological features that control the generation and preservation of mineral deposits.&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">&lt;font color=&quot;#400040&quot;&gt;-- Definition --&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#400040&quot;&gt;A mineral accumulation in the lithosphere. &lt;/font&gt;&lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
 			<li onClick="toggleItem('Attributes');" id="AttributesTitle">Attributes</li>
-			<li onClick="toggleItem('AssociationsFrom');" id="AssociationsFromTitle">Associations From</li>
+			<li onClick="toggleItem('AssociationsTo');" id="AssociationsToTitle">Associations To</li>
 			<li onClick="toggleItem('TaggedVal');" id="TaggedValTitle">Tagged Values</li>
 			<li onClick="toggleItem('CustomProperties');" id="CustomPropertiesTitle">Advanced</li>
+			<li onClick="toggleItem('Links');" id="LinksTitle">Other Links</li>
 		</ul>
 <div class="ItemBody" id="AttributesTable">
 	<table border="0" cellspacing="0" cellpadding="0" class="Table">
@@ -167,13 +168,13 @@
 		</tr>
 						<tr>
 				<td width="50%" class="TableRow">
-					associationType
+					type
 				</td>
 				<td width="25%" class="TableRow">
 					Public 
 				</td>
 				<td width="25%" class="TableRow">
-					Category
+					<a href="EA118.htm">MineralOccurrenceTypeValue</a>
 				</td>
 			</tr>
 			<tr>
@@ -185,7 +186,7 @@
 			<i>Notes: </i><span style="margin-left: .4cm;"> </span>
 		</td>
 		<td>
-			-- Definition --&lt;br/&gt;High level&#160;&#160;term describing the characteristics of a mineral system, indicative of the processes involved and resulting deposits.&lt;br/&gt;&lt;br/&gt;
+			-- Definition --&lt;br/&gt;The type of mineral occurrence. &lt;br/&gt;&lt;br/&gt;-- Description --&lt;br/&gt;EXAMPLE: prospect, occurrence, mineral deposit, ore deposit.&lt;br/&gt;&lt;br/&gt;
 		</td>
 	</tr>
 </table></div>
@@ -195,7 +196,7 @@
 			</tr>
 	</table>
 </div>
-		<div class="ItemBody" id="AssociationsFromTable">
+		<div class="ItemBody" id="AssociationsToTable">
 			<table class="Table ea_table">
 				<tr>
 					<td width="40%" class="TableHeading">Element</td>
@@ -204,7 +205,109 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA94.htm">«FeatureType» MineralOccurrence</a><br />
+						<a href="EA97.htm">«FeatureType» OreMeasureObservation</a><br />
+						Class &nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> oreEstimate<br />
+						-- Definition -- The observation of a collection of estimates or calculations of ore, with the identified commodities and their grade	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink257" /></button>Details:
+							<div id="detailsDIVLink257" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA102.htm">«DataType» MineralDepositModel</a><br />
+						Class &nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> classification<br />
+						-- Definition --
+Classification of the MineralOccurrence
+
+-- Description --
+Systematically arranged information describing the essential attributes of a class of mineral deposits. May be empirical (descriptive) or theoretical (genetic).	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink258" /></button>Details:
+							<div id="detailsDIVLink258" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA107.htm">«DataType» SupergeneProcess</a><br />
+						Class &nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> supergeneModification<br />
+						-- Definition --
+A supergene process which would allow a metal enrichment produced by the chemical remobilisation of metals in an oxidised or transitional environment.	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink259" /></button>Details:
+							<div id="detailsDIVLink259" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../EA1/EA30.htm">«FeatureType» MiningActivity</a><br />
+						Class &nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> deposit<br />
+						-- Definition --
+The deposit to which the mining activity is associated.
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> resourceExtraction<br />
+						-- Definition --
+One or more periods of mining activity of the earth resource. 
+
+-- Description --
+Indicates if this resource is the subject of exploitation, and if so of which type. Depending on several factors (type of mineralization, size, grade, shape, depth, etc.) one or several (combined) methods may be used, including off site methods, surface mining (among which methods related to the exploitation of alluvial/eluvial deposits), underground mining. Knowledge about these methods is important as it may be strongly related to the quantity and type of wastes and environmental impacts generated by the extraction.	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink260" /></button>Details:
+							<div id="detailsDIVLink260" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA96.htm">«FeatureType» MineralSystem</a><br />
 						Class &nbsp;
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -219,8 +322,8 @@ Provides a description for how the EarthResource formed.
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink258" /></button>Details:
-							<div id="detailsDIVLink258" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink261" /></button>Details:
+							<div id="detailsDIVLink261" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -310,7 +413,26 @@ Provides a description for how the EarthResource formed.
 
 
 			</table>
-		</div>	</div>
+		</div>		<div class="ItemBody" id="LinksTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="30%" class="TableHeading">Object</td>
+					<td width="10%" class="TableHeading">Type</td>
+					<td width="10%" class="TableHeading">Connection</td>
+					<td width="10%" class="TableHeading">Direction</td>
+					<td width="40%" class="TableHeading">Notes</td>
+				</tr>
+				<tr>
+					<td width="30%" class="TableRow" valign="top"><a href="EA93.htm">«FeatureType» EarthResource</a></td>
+					<td width="10%" class="TableRow" valign="top">Class</td>
+					<td width="10%" class="TableRow" valign="top">Generalization</td>
+					<td width="10%" class="TableRow" valign="top">To</td>
+					<td width="40%" class="TableRow" valign="top">&nbsp;</td>
+				</tr>
+
+			</table>
+		</div>
+	</div>
  </div>
  </td>
 				</tr>
