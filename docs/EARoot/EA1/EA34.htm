@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<title>Mine::MiningWaste</title>
+<title>Mine::ProcessingActivity</title>
 <link href="../../css/ea.css" rel="stylesheet" type="text/css" />
 <script language="JavaScript" src="../../js/displayToc.js" type="text/javascript"></script>
 <script>
@@ -64,12 +64,12 @@
 <div class="section group" >
 
 		<div class="col span_2_of_2 header_frame">
-			<h1> Mine::MiningWaste </h1>
+			<h1> Mine::ProcessingActivity </h1>
 			<!-- <img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />-->
 			<img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />
 		</div>
 		<div class="col span_2_of_2 breadcrumb_frame">
-			<p><a href="../EA3.htm">EarthResource</a> / <a href="EA28.htm">Mine</a> / <a href="EA34.htm">MiningWaste</a></p>
+			<p><a href="../EA3.htm">EarthResource</a> / <a href="EA28.htm">Mine</a> / <a href="EA34.htm">ProcessingActivity</a></p>
 		</div>
 			
 		<table class="contentmaintable">
@@ -89,15 +89,15 @@
 					</td>
 					<td class="contentcell"><div class="pageHeader"></div>
 <div class="PageBody">
-	<span class="ObjectTitle">MiningWaste  : Public  &lt;&lt;FeatureType&gt;&gt; Class</span>
+	<span class="ObjectTitle">ProcessingActivity  : Public  &lt;&lt;FeatureType&gt;&gt; Class</span>
 	<table border="0" class="ObjectDetails">
 		<tr>
 			<td width="15%" class="ObjectDetailsTopic">Created:</td>
-			<td width="85%" class="ObjectDetailsValue">18/04/2011 11:17:48</td>
+			<td width="85%" class="ObjectDetailsValue">23/05/2018 14:33:45</td>
 		</tr>
 		<tr>
 			<td class="ObjectDetailsTopic">Modified:</td>
-			<td class="ObjectDetailsValue">20/11/2024 15:15:21</td>
+			<td class="ObjectDetailsValue">27/11/2026 14:35:59</td>
 		</tr>
 		<tr style="height: 10px"><td colspan="2"></td></tr>
 		<tr>
@@ -142,14 +142,14 @@
 		</tr>
 		<tr id="adv00" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
-			<td class="ObjectDetailsValue">{EBCF1E11-D793-4996-A055-D824532C35E8}</td>
+			<td class="ObjectDetailsValue">{28B5196A-CB91-45ca-A655-573EA02E09D3}</td>
 		</tr>
 		<tr id="adv01" style="display: none;">
 			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Appears In:</td>
-			<td class="ObjectDetailsValue"><a href="EA26.htm">Summary Diagram: Mine</a>, <a href="EA12.htm">Context Diagram: MiningActivity</a>, <a href="EA14.htm">Context Diagram: MiningFeature</a>, <a href="EA18.htm">Context Diagram: MiningWaste</a>, <a href="EA6.htm">Context Diagram: Activity</a></td>
+			<td class="ObjectDetailsValue"><a href="EA10.htm">Context Diagram: MinedMaterial</a>, <a href="EA6.htm">Context Diagram: Activity</a>, <a href="EA20.htm">Context Diagram: ProcessingActivity</a>, <a href="EA22.htm">Context Diagram: ProcessingPlant</a></td>
 		</tr>
 	</table>
-	<div class="ObjectDetailsNotes">-- Definition --&lt;br/&gt;Mining-selected waste (or simply mining waste) can be defined as a part of the materials that result from the exploration, mining and processing of substances governed by legislation on mines and quarries.&lt;br/&gt;</div>
+	<div class="ObjectDetailsNotes">-- Definition --&lt;br/&gt;The processing of metallic or non-metallic mineral deposits. &lt;br/&gt;</div>
 
 	<div class="TableGroup" id="TableGroup">
 		<ul class="ItemTitle">
@@ -169,106 +169,25 @@
 		</tr>
 						<tr>
 				<td width="50%" class="TableRow">
-					wasteType
+					processingType
 				</td>
 				<td width="25%" class="TableRow">
 					Public 
 				</td>
 				<td width="25%" class="TableRow">
-					<a href="EA50.htm">MiningWasteTypeValue</a>
+					<a href="EA53.htm">ProcessingActivityTypeValue</a>
 				</td>
 			</tr>
 			<tr>
 				<td class="TableRowBottomDashed"  colspan="3">										
-					sequenceNumber=1<br>
+					inlineOrByReference=byReference<br>nillable=true<br>sequenceNumber=1<br>
 						<div class="ObjectDetailsNotes"><table>
 	<tr>
 		<td valign="top">
 			<i>Notes: </i><span style="margin-left: .4cm;"> </span>
 		</td>
 		<td>
-			-- Definition --&lt;br/&gt;The type of mining waste.&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;
-		</td>
-	</tr>
-</table></div>
-
-						
-				</td>
-			</tr>			<tr>
-				<td width="50%" class="TableRow">
-					material
-				</td>
-				<td width="25%" class="TableRow">
-					Public 
-				</td>
-				<td width="25%" class="TableRow">
-					EarthMaterial
-				</td>
-			</tr>
-			<tr>
-				<td class="TableRowBottomDashed"  colspan="3">										
-					nillable=true<br>sequenceNumber=2<br>
-						<div class="ObjectDetailsNotes"><table>
-	<tr>
-		<td valign="top">
-			<i>Notes: </i><span style="margin-left: .4cm;"> </span>
-		</td>
-		<td>
-			-- Definition --&lt;br/&gt;The material of which the mining waste is composed.&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;
-		</td>
-	</tr>
-</table></div>
-
-						
-				</td>
-			</tr>			<tr>
-				<td width="50%" class="TableRow">
-					environmentalImpact
-				</td>
-				<td width="25%" class="TableRow">
-					Public 
-				</td>
-				<td width="25%" class="TableRow">
-					<a href="EA46.htm">EnvironmentalImpactValue</a>
-				</td>
-			</tr>
-			<tr>
-				<td class="TableRowBottomDashed"  colspan="3">										
-					nillable=true<br>sequenceNumber=3<br>
-						<div class="ObjectDetailsNotes"><table>
-	<tr>
-		<td valign="top">
-			<i>Notes: </i><span style="margin-left: .4cm;"> </span>
-		</td>
-		<td>
-			-- Definition --&lt;br/&gt;The potential environmental impact of the mining waste.&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;
-		</td>
-	</tr>
-</table></div>
-
-						
-				</td>
-			</tr>			<tr>
-				<td width="50%" class="TableRow">
-					storageType
-				</td>
-				<td width="25%" class="TableRow">
-					Public 
-				</td>
-				<td width="25%" class="TableRow">
-					<a href="EA55.htm">WasteStorageTypeValue</a>
-				</td>
-			</tr>
-			<tr>
-				<td class="TableRowBottomDashed"  colspan="3">										
-					nillable=true<br>sequenceNumber=4<br>
-						<div class="ObjectDetailsNotes"><table>
-	<tr>
-		<td valign="top">
-			<i>Notes: </i><span style="margin-left: .4cm;"> </span>
-		</td>
-		<td>
-			-- Definition --&lt;br/&gt;The storage type of the waste eg surface storage, tailings pond, waste dump, covered storage etc.&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;
+			-- Definition --&lt;br/&gt;The type of processing activity.&lt;br/&gt;&lt;br/&gt;-- Description --&lt;br/&gt;EXAMPLE: smelting, refining.&lt;br/&gt;
 		</td>
 	</tr>
 </table></div>
@@ -287,7 +206,7 @@
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA41.htm">«DataType» MiningWasteMeasure</a><br />
+						<a href="EA36.htm">«FeatureType» Product</a><br />
 						Class &nbsp;
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -295,15 +214,63 @@
 						&nbsp;
 					</td>
 					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> miningWasteAmount<br />
-						-- Definition --
-Measure for amount of waste found within a mining waste feature	
+						<strong>Name:</strong> feedProduct<br />
+						-- Definition -- 
+The feed product material consumed by the processing activity, e.g. alumina consumed by aluminium smelting.	
 					</td>
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink68" /></button>Details:
-							<div id="detailsDIVLink68" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink65" /></button>Details:
+							<div id="detailsDIVLink65" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA38.htm">«DataType» MinedMaterial</a><br />
+						Class &nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> feedMaterial<br />
+						-- Definition -- 
+The mined material consumed by the processing activity	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink66" /></button>Details:
+							<div id="detailsDIVLink66" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="EA35.htm">«FeatureType» ProcessingPlant</a><br />
+						Class &nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> associatedPlant<br />
+						-- Definition --
+Processing plant associated with the processing activity	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink67" /></button>Details:
+							<div id="detailsDIVLink67" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -321,7 +288,7 @@ Measure for amount of waste found within a mining waste feature
 				</tr>
 				<tr>
 					<td width="40%" class="TableRow" valign="top">
-						<a href="EA29.htm">«FeatureType» Activity</a><br />
+						<a href="EA35.htm">«FeatureType» ProcessingPlant</a><br />
 						Class &nbsp;
 					</td>
 					<td width="30%" class="TableRow" valign="top">
@@ -329,15 +296,20 @@ Measure for amount of waste found within a mining waste feature
 						&nbsp;
 					</td>
 					<td width="30%" class="TableRow" valign="top">
-						<strong>Name:</strong> producedWaste<br />
+						<strong>Name:</strong> relatedActivity<br />
 						-- Definition --
-Waste products from a mining or processing activity, through a processing phase. 	
+
+The Processing Activity associated with the Processing Plant
+
+-- Description -- 
+
+A series of related activities may be a period where the activity was operating or in care and maintenance, and how much was produced in that time.	
 					</td>
 				</tr>
 				<tr>
 					<td class="TableRowBottomDashed"  colspan="3">
-						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink69" /></button>Details:
-							<div id="detailsDIVLink69" class="DetailsDiv" >
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageLink68" /></button>Details:
+							<div id="detailsDIVLink68" class="DetailsDiv" >
 							&nbsp;
 							</div>
 						</div>
@@ -363,6 +335,16 @@ Waste products from a mining or processing activity, through a processing phase.
 
 				</td>
 			</tr>			<tr>
+				<td width="50%" class="TableRow" valign="top">hasXmlLang</td>
+				<td width="50%" class="TableRow" valign="top">false</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					Details:
+						<div class="ObjectDetailsNotes">Values: true | false<br />Default: false<br />Description: axml attribute xml:lang shall be generated for the type representing the class<br /></div>
+
+				</td>
+			</tr>			<tr>
 				<td width="50%" class="TableRow" valign="top">isCollection</td>
 				<td width="50%" class="TableRow" valign="top">false</td>
 			</tr>	
@@ -380,6 +362,16 @@ Waste products from a mining or processing activity, through a processing phase.
 				<td class="TableRowBottomDashed"  colspan="2">
 					Details:
 						<div class="ObjectDetailsNotes">Values: false<br />Default: false<br />Description: Surpress creation of a standard property type that supports inline or by-reference encoding (applies to ISO 19136:2007 encoding rule). Always set to false in INSPIRE.<br /></div>
+
+				</td>
+			</tr>			<tr>
+				<td width="50%" class="TableRow" valign="top">xsdDerivation</td>
+				<td width="50%" class="TableRow" valign="top">true</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					Details:
+						<div class="ObjectDetailsNotes">Values: true | false<br />Default: true<br />Description: class implemented as new type + element, or by applying constraints only<br /></div>
 
 				</td>
 			</tr>			<tr>
@@ -417,7 +409,7 @@ Waste products from a mining or processing activity, through a processing phase.
 					<td width="40%" class="TableHeading">Notes</td>
 				</tr>
 				<tr>
-					<td width="30%" class="TableRow" valign="top"><a href="EA32.htm">«FeatureType» MiningFeature</a></td>
+					<td width="30%" class="TableRow" valign="top"><a href="EA37.htm">«FeatureType» ProductionActivity</a></td>
 					<td width="10%" class="TableRow" valign="top">Class</td>
 					<td width="10%" class="TableRow" valign="top">Generalization</td>
 					<td width="10%" class="TableRow" valign="top">To</td>
