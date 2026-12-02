@@ -689,10 +689,13 @@ A processing plant used to process the product from raw mineral.
 Data type indicating whether the Plant Name is the preferred name.</documentation>
             </annotation>
           </element>
-          <element maxOccurs="unbounded" name="status" type="er:ProcessingPlantStatusPropertyType">
+          <element maxOccurs="unbounded" name="status" type="gml:ReferenceType">
             <annotation>
               <documentation>-- Definition --
 The current operating status of the processing plant.</documentation>
+              <appinfo>
+                <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">ProcessingPlantStatusValue</targetCodeList>
+              </appinfo>
             </annotation>
           </element>
           <element maxOccurs="unbounded" minOccurs="0" name="relatedActivity" nillable="true" type="er:ProcessingActivityPropertyType">
