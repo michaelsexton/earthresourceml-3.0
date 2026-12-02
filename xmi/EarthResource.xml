@@ -257,7 +257,7 @@
 						<upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000056_DEF4_4116_96DF_994CD92974D2" value="*"/>
 					</ownedAttribute>
 					<ownedAttribute xmi:type="uml:Property" xmi:id="EAID_B0C661A9_1A0F_437b_B006_D6B0586E6835" name="status">
-						<type xmi:idref="EAID_AD2F834E_94FA_463f_A264_88366A295342"/>
+						<type xmi:idref="EAID_F7036A61_BAEB_4e88_953D_696B60CFC3A1"/>
 						<lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000057_1A0F_437b_B006_D6B0586E6835" value="1"/>
 						<upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000058_1A0F_437b_B006_D6B0586E6835" value="*"/>
 					</ownedAttribute>
@@ -471,7 +471,7 @@
 						<upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000122_8445_47b6_A3E5_FEC52B908F3F" value="1"/>
 					</ownedAttribute>
 					<ownedAttribute xmi:type="uml:Property" xmi:id="EAID_39929333_43B9_4403_A154_6E8924183BFE" name="status">
-						<type xmi:idref="EAID_F7036A61_BAEB_4e88_953D_696B60CFC3A1"/>
+						<type xmi:idref="EAID_AD2F834E_94FA_463f_A264_88366A295342"/>
 						<lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000123_43B9_4403_A154_6E8924183BFE" value="1"/>
 						<upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000124_43B9_4403_A154_6E8924183BFE" value="1"/>
 					</ownedAttribute>
@@ -3959,7 +3959,7 @@
 						<initial/>
 						<documentation value="-- Definition --&#xA;The current operating status of the processing plant."/>
 						<model ea_localid="11316" ea_guid="{B0C661A9-1A0F-437b-B006-D6B0586E6835}"/>
-						<properties type="ProcessingPlantStatusValue" collection="false" static="0" duplicates="0" changeability="changeable"/>
+						<properties type="ProcessingPlantStatus" collection="false" static="0" duplicates="0" changeability="changeable"/>
 						<coords ordered="0"/>
 						<containment containment="Not Specified" position="1"/>
 						<stereotype stereotype="estimatedProperty"/>
@@ -4648,7 +4648,7 @@
 						<initial/>
 						<documentation value="-- Definition --&#xA;The operating status of the processing plant, from a controlled vocabulary."/>
 						<model ea_localid="11324" ea_guid="{39929333-43B9-4403-A154-6E8924183BFE}"/>
-						<properties type="ProcessingPlantStatus" derived="0" precision="0" collection="false" length="0" static="0" duplicates="0" changeability="changeable"/>
+						<properties type="ProcessingPlantStatusValue" derived="0" precision="0" collection="false" length="0" static="0" duplicates="0" changeability="changeable"/>
 						<coords ordered="0" scale="0"/>
 						<containment containment="Not Specified" position="2"/>
 						<stereotype/>
