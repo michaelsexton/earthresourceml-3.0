@@ -775,10 +775,13 @@ Date the processing plant commenced the status</documentation>
 Date the processing plant ended the status</documentation>
         </annotation>
       </element>
-      <element name="status" type="er:ProcessingPlantStatusPropertyType">
+      <element name="status" type="gml:ReferenceType">
         <annotation>
           <documentation>-- Definition --
 The operating status of the processing plant, from a controlled vocabulary.</documentation>
+          <appinfo>
+            <targetCodeList xmlns="http://www.opengis.net/gml/3.3/exr">ProcessingPlantStatusValue</targetCodeList>
+          </appinfo>
         </annotation>
       </element>
     </sequence>
